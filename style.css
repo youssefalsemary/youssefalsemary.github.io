@@ -270,3 +270,7 @@ main { padding-bottom: 10px; }
   cursor: pointer;
   text-decoration: underline;
 }
+
+/* مش بنستخدم نافذة OneSignal الإنجليزية — عندنا شريط عربي */
+#onesignal-slidedown-container,
+.onesignal-slidedown-container { display: none !important; }

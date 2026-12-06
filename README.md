@@ -12,10 +12,10 @@
 - `robots.txt` و `sitemap.xml` — لمحركات البحث
 
 ## إزاي تعدّل من الموبايل
-1. افتح الرابط: https://github.dev/youssefalsemary/site (أو من صفحة الريبو اضغط نقطة `.`)
+1. افتح الرابط: https://github.dev/youssefalsemary/youssefalsemary.github.io (أو من صفحة الريبو اضغط نقطة `.`)
 2. عدّل الملف، وبعدها Commit changes.
 3. الموقع بيتحدّث لوحده بعد دقيقة.
 
 ## ملاحظات
-- الموقع مستضاف على Cloudflare Pages ومربوط بالريبو ده.
+- الموقع مستضاف على GitHub Pages من الريبو ده (اسمه youssefalsemary.github.io)، وأي Commit على فرع main بيتنشر لوحده.
 - لما تغيّر لينك الموقع، حدّث `robots.txt` و `sitemap.xml`.

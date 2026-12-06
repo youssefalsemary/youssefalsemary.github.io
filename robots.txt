@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://youssefalsemary.pages.dev/sitemap.xml
+Sitemap: https://youssefalsemary.github.io/sitemap.xml

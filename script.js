@@ -49,6 +49,57 @@
     return b;
   }
 
+
+  function withOneSignal(cb) {
+    if (window.OneSignal && window.OneSignal.User) { cb(window.OneSignal); return; }
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) { cb(OneSignal); });
+  }
+
+  function followButton(ch) {
+    var b = el("button", "follow-btn", "متابعة");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "متابعة " + ch.name);
+    var tagKey = "ch_" + ch.id;
+
+    function paint(on) {
+      b.classList.toggle("is-following", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "بتتابع ✓" : "متابعة";
+    }
+    function flash(msg) {
+      var old = b.textContent;
+      b.textContent = msg;
+      setTimeout(function () { b.textContent = old; }, 2600);
+    }
+
+    withOneSignal(function (OneSignal) {
+      Promise.resolve(OneSignal.User.getTags()).then(function (tags) {
+        if (tags && tags[tagKey] === "1") paint(true);
+      }).catch(function () {});
+    });
+
+    b.addEventListener("click", function () {
+      if (b.classList.contains("is-following")) {
+        withOneSignal(function (OneSignal) {
+          Promise.resolve(OneSignal.User.removeTag(tagKey)).then(function () { paint(false); }).catch(function () { flash("تعذّر الإلغاء"); });
+        });
+        return;
+      }
+      withOneSignal(function (OneSignal) {
+        var ask = OneSignal.Notifications.permission === true
+          ? Promise.resolve(true)
+          : OneSignal.Notifications.requestPermission();
+        Promise.resolve(ask).then(function (granted) {
+          if (!granted) { flash("لازم تسمح بالإشعارات"); return; }
+          return Promise.resolve(OneSignal.User.addTag(tagKey, "1")).then(function () { paint(true); });
+        }).catch(function () { flash("تعذّر التشغيل"); });
+      });
+    });
+    return b;
+  }
+
   function renderChannel(ch) {
     var card = el("article", "channel-card");
     card.dataset.channel = ch.id;
@@ -66,8 +117,7 @@
     if (ch.handle) titles.appendChild(el("p", "channel-handle", ch.handle));
     head.appendChild(avatar);
     head.appendChild(titles);
-    // مكان زرار المتابعة — بيتضاف في مرحلة الإشعارات
-    head.appendChild(el("div", "follow-slot"));
+    head.appendChild(followButton(ch));
     card.appendChild(head);
 
     var videos = (ch.videos || []).slice(0, 6);

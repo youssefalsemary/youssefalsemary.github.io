@@ -205,3 +205,27 @@ main { padding-bottom: 10px; }
   .channels { padding: 32px 20px 50px; }
   .video-chip { width: 196px; }
 }
+
+/* زرار المتابعة جوه كارت القناة */
+.follow-btn {
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, transform .12s ease;
+  white-space: nowrap;
+}
+.follow-btn:hover { background: rgba(216, 180, 95, .14); }
+.follow-btn:active { transform: scale(.97); }
+.follow-btn.is-following {
+  background: var(--gold);
+  color: #062a1c;
+  border-color: var(--gold);
+}

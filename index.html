@@ -3,17 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>موقعي</title>
-<meta name="description" content="اكتب هنا وصف الموقع في سطر واحد.">
+<title>حبر وعقل | فيديوهات الشرح في مكان واحد</title>
+<meta name="description" content="حبر وعقل: قنوات الشرح وفيديوهاتها بتشتغل جوه الموقع، من غير ما تسيب الصفحة.">
+<meta property="og:title" content="حبر وعقل">
+<meta property="og:description" content="فيديوهات الشرح كلها في مكان واحد.">
+<meta property="og:image" content="assets/logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header">
-  <a class="logo" href="/">موقعي</a>
-  <nav>
+  <a class="brand" href="/">
+    <img src="assets/logo.jpg" alt="لوجو حبر وعقل" class="brand-logo" width="44" height="44">
+    <span class="brand-name">حبر وعقل</span>
+  </a>
+  <nav class="site-nav">
     <a href="/">الرئيسية</a>
     <a href="/about.html">عن الموقع</a>
     <a href="/privacy.html">الخصوصية</a>
@@ -21,16 +29,25 @@
 </header>
 
 <main>
-  <h1>أهلاً بيك 👋</h1>
-  <p class="lead">ده أول سطر في موقعك. افتح ملف <code>index.html</code> وغيّر الكلام والتصميم زي ما تحب.</p>
-  <button id="demo-btn" class="btn">جرّب الزرار</button>
-  <p id="demo-out" class="out"></p>
+  <section class="hero">
+    <img class="hero-logo" src="assets/logo.jpg" alt="لوجو حبر وعقل" width="160" height="160">
+    <h1>حبر وعقل</h1>
+    <p class="hero-sub">فيديوهات الشرح كلها في مكان واحد، وبتشتغل هنا على طول من غير ما تسيب الموقع.</p>
+  </section>
+
+  <section class="channels" id="channels">
+    <h2 class="section-title">القنوات</h2>
+    <div class="channels-list" id="channels-list">
+      <p class="loading">بنجهّز الفيديوهات…</p>
+    </div>
+    <noscript><p class="loading">فعّل الجافاسكريبت في المتصفح علشان تشوف الفيديوهات.</p></noscript>
+  </section>
 </main>
 
-<footer>
-  <p>© <span id="year"></span> موقعي</p>
+<footer class="site-footer">
+  <p>© <span id="year"></span> حبر وعقل</p>
 </footer>
 
-<script src="/script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

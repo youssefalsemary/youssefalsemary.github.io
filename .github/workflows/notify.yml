@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      test_push:
+        description: "Send a test notification to all subscribers (yes/no)"
+        required: false
+        default: "no"
 permissions:
   contents: write
 concurrency:
@@ -20,6 +25,7 @@ jobs:
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          TEST_PUSH: ${{ inputs.test_push }}
         run: node scripts/check-feeds.mjs
       - name: Commit state and latest videos
         run: |

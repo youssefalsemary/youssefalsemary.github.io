@@ -67,7 +67,28 @@ async function push({ channel, video }) {
   return res.ok;
 }
 
+async function pushTest() {
+  if (!APP_ID || !REST_KEY) { console.log("[test-push] no OneSignal credentials"); return; }
+  const body = {
+    app_id: APP_ID,
+    included_segments: ["Subscribed Users"],
+    headings: { ar: "حبر وعقل", en: "Hibr wa Aql" },
+    contents: {
+      ar: "إشعار تجريبي: كل حاجة شغالة. أول ما ينزل فيديو جديد من مدرس بتتابعه، هتلاقيه هنا.",
+      en: "Test notification: everything works."
+    },
+    url: SITE + "/"
+  };
+  const res = await fetch("https://api.onesignal.com/notifications", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Key " + REST_KEY },
+    body: JSON.stringify(body)
+  });
+  console.log("[test-push] " + res.status + " " + (await res.text()).slice(0, 300));
+}
+
 const channels = await readJson(CHANNELS, []);
+if ((process.env.TEST_PUSH || "").toLowerCase() === "yes") { await pushTest(); }
 const state = await readJson(STATE, {});
 let changed = false;
 

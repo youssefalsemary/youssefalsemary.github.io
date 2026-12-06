@@ -319,6 +319,11 @@
     "avatar": "assets/channels/UCTQXqrNHb8fO_zGRswIe01A.jpg",
     "videos": [
       {
+        "id": "iRARTzoEC6g",
+        "title": "قصة داود عليه السلام | قصص الأنبياء #٢١",
+        "published": "2026-12-06"
+      },
+      {
         "id": "JC5VOy6CV-8",
         "title": "من هو الأستاذ الذي ترك أكبر منصب علمي في بغداد بحثًا عن اليقين؟ | أعلام الإسلام #8",
         "published": "2026-12-05"
@@ -341,11 +346,6 @@
       {
         "id": "npR-q6nGOEg",
         "title": "قصة موسى عليه السلام: فرعون والبحر | قصص الأنبياء #١٩",
-        "published": "2026-12-04"
-      },
-      {
-        "id": "QUZZX1s_NxQ",
-        "title": "قصة الصف الخامس الابتدائي  The earth talking",
         "published": "2026-12-04"
       }
     ]
@@ -436,6 +436,11 @@
     "avatar": "assets/channels/UCZqsc_eu7FMSpFeK7DdFbHw.jpg",
     "videos": [
       {
+        "id": "Zbrv0HywvJA",
+        "title": "سرّ المضارع البسيط 🔑 إمتى نضيف s وإمتى نشيلها؟ | Present Simple",
+        "published": "2026-12-06"
+      },
+      {
         "id": "GpiEqOiKZGs",
         "title": "مقارنة الصفات 🔥 رابعة وخامسة ابتدائي | بعد الفيديو ده هتفرق بين -er و more | Comparative Adjectives",
         "published": "2026-12-03"
@@ -459,11 +464,6 @@
         "id": "OzDYKHwLvDA",
         "title": "قصة أولى إعدادي | فريق الأحلام – The Dream Team | الفصل الثاني",
         "published": "2026-11-27"
-      },
-      {
-        "id": "hQawDvNJbTw",
-        "title": "قصة أولى إعدادي | فريق الأحلام – The Dream Team | الفصل الأول",
-        "published": "2026-11-26"
       }
     ]
   },
@@ -709,6 +709,11 @@
     "avatar": "assets/channels/UCuCCz-2SP9boEenhoMA745w.jpg",
     "videos": [
       {
+        "id": "OdZvz35PwWk",
+        "title": "شرح Grammar Unit 4 بالكامل | إنجليزي تانية بكالوريا المنهج الجديد 2027🔥| محمود بدوي",
+        "published": "2026-12-06"
+      },
+      {
         "id": "DqqK9YmKNb4",
         "title": "شرح unit 4 انجليزي اولى ثانوى ترم اول 2027 | اضمن تركات unit 4 بالكامل🔥| محمود بدوى",
         "published": "2026-12-01"
@@ -732,11 +737,6 @@
         "id": "1e53gfLSTnQ",
         "title": "شرح Unit 2 بالكامل في اقل من ساعة | إنجليزي تانية بكالوريا المنهج الجديد 2027 | بدويشي",
         "published": "2026-11-21"
-      },
-      {
-        "id": "8iXABxPgshg",
-        "title": "مراجعة Skills إنجليزي تالتة ثانوي 2027 🔥 المنهج بالكامل في 8 دقايق | اهم تركات التقفيل | بدويشي",
-        "published": "2026-11-17"
       }
     ]
   },

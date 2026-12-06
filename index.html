@@ -20,20 +20,7 @@
   OneSignalDeferred.push(async function (OneSignal) {
     await OneSignal.init({
       appId: "896c6116-fa12-478d-965a-c56154c9d2ed",
-      promptOptions: {
-        slidedown: {
-          prompts: [{
-            type: "push",
-            autoPrompt: true,
-            text: {
-              actionMessage: "عايز يوصلك كل فيديو جديد من المدرسين اللي بتتابعهم؟",
-              acceptButton: "فعّل الإشعارات",
-              cancelButton: "مش دلوقتي"
-            },
-            delay: { pageViews: 1, timeDelay: 8 }
-          }]
-        }
-      }
+      promptOptions: { slidedown: { enabled: false } }
     });
   });
 </script>
@@ -56,6 +43,17 @@
     <img class="hero-logo" src="assets/logo.jpg" alt="لوجو حبر وعقل" width="160" height="160">
     <h1>حبر وعقل</h1>
     <p class="hero-sub">فيديوهات الشرح كلها في مكان واحد، وبتشتغل هنا على طول من غير ما تسيب الموقع.</p>
+  </section>
+
+  <section class="notify-bar" id="notify-bar" hidden>
+    <div class="notify-bar-text">
+      <strong>عايز يوصلك كل فيديو جديد؟</strong>
+      <span>فعّل الإشعارات، وهنبعتلك أول ما ينزل جديد من المدرسين اللي بتتابعهم.</span>
+    </div>
+    <div class="notify-bar-actions">
+      <button type="button" class="notify-allow" id="notify-allow">فعّل الإشعارات</button>
+      <button type="button" class="notify-later" id="notify-later">مش دلوقتي</button>
+    </div>
   </section>
 
   <section class="channels" id="channels">

@@ -100,6 +100,29 @@
     return b;
   }
 
+  function setupNotifyBar() {
+    var bar = document.getElementById("notify-bar");
+    if (!bar) return;
+    var KEY = "hwa-notify-dismissed";
+    var allow = document.getElementById("notify-allow");
+    var later = document.getElementById("notify-later");
+    function hide() { bar.hidden = true; }
+    withOneSignal(function (OneSignal) {
+      if (OneSignal.Notifications.permission === true) return;
+      if (localStorage.getItem(KEY) === "1") return;
+      bar.hidden = false;
+    });
+    if (later) later.addEventListener("click", function () { localStorage.setItem(KEY, "1"); hide(); });
+    if (allow) allow.addEventListener("click", function () {
+      withOneSignal(function (OneSignal) {
+        Promise.resolve(OneSignal.Notifications.requestPermission()).then(function (granted) {
+          if (granted) { hide(); }
+          else { allow.textContent = "الإشعارات مقفولة من المتصفح"; }
+        }).catch(function () { allow.textContent = "تعذّر التشغيل"; });
+      });
+    });
+  }
+
   function renderChannel(ch) {
     var card = el("article", "channel-card");
     card.dataset.channel = ch.id;
@@ -152,6 +175,8 @@
     }
     return card;
   }
+
+  setupNotifyBar();
 
   fetch("data/channels.json", { cache: "no-cache" })
     .then(function (r) {

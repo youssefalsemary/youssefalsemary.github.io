@@ -107,7 +107,7 @@ main { padding-bottom: 10px; }
   object-fit: cover;
   flex: 0 0 auto;
 }
-.channel-titles { min-width: 0; flex: 1 1 auto; }
+.channel-titles { min-width: 0; flex: 0 1 auto; }
 .channel-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--green-800); }
 .channel-handle { margin: 0; font-size: 13px; color: var(--muted); }
 
@@ -208,7 +208,8 @@ main { padding-bottom: 10px; }
 
 /* زرار المتابعة جوه كارت القناة */
 .follow-btn {
-  margin-inline-start: auto;
+  margin-inline-start: 10px;
+  margin-inline-end: auto;
   flex: 0 0 auto;
   border: 1.5px solid var(--gold);
   background: transparent;

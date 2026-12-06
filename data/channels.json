@@ -1,5 +1,44 @@
 [
   {
+    "id": "mahadaratakbeshiaka",
+    "name": "محاضراتك بشياكة",
+    "handle": "@mahadaratakbeshiaka",
+    "channelId": "UChwTdhy4XIG2suSIHkADprQ",
+    "avatar": "assets/channels/mahadaratakbeshiaka.jpg",
+    "videos": [
+      {
+        "id": "wyPfeZVC_uU",
+        "title": "فيديو ١٢: مصطلحات النقد الأدبي | من روائع الأدب | عربي تانية بكالوريا 2027 | محاضراتك بشياقة",
+        "published": "2026-12-05"
+      },
+      {
+        "id": "tzkSBLedSrI",
+        "title": "فيديو ١١: التدريبات العامة | من روائع الأدب | عربي تانية بكالوريا 2027 | محاضراتك بشياقة",
+        "published": "2026-12-05"
+      },
+      {
+        "id": "10gy2IN2mHs",
+        "title": "فيديو ١٠: صح النوم | من روائع الأدب | عربي تانية بكالوريا 2027 | محاضراتك بشياقة",
+        "published": "2026-12-05"
+      },
+      {
+        "id": "p5JnpLNxZYg",
+        "title": "فيديو ٩: رجل تحت الصفر | من روائع الأدب | عربي تانية بكالوريا 2027 | محاضراتك بشياقة",
+        "published": "2026-12-05"
+      },
+      {
+        "id": "N1RvRwj2sxU",
+        "title": "فيديو ٨: عبقرية عمر | من روائع الأدب | عربي تانية بكالوريا 2027 | محاضراتك بشياقة",
+        "published": "2026-12-05"
+      },
+      {
+        "id": "HniatGFKsIU",
+        "title": "فيديو ٧: وا إسلاماه | من روائع الأدب | عربي تانية بكالوريا 2027 | محاضراتك بشياقة",
+        "published": "2026-12-05"
+      }
+    ]
+  },
+  {
     "id": "abdullahelshafay1",
     "name": "Abdullah Elshafay عبدالله الشافعي",
     "handle": "@abdullahelshafay1",

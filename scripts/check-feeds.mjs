@@ -71,7 +71,7 @@ async function pushTest() {
   if (!APP_ID || !REST_KEY) { console.log("[test-push] no OneSignal credentials"); return; }
   const body = {
     app_id: APP_ID,
-    included_segments: ["Subscribed Users"],
+    filters: [{ field: "tag", key: process.env.TEST_TAG || "ch_mahadaratakbeshiaka", relation: "=", value: "1" }],
     headings: { ar: "حبر وعقل", en: "Hibr wa Aql" },
     contents: {
       ar: "إشعار تجريبي: كل حاجة شغالة. أول ما ينزل فيديو جديد من مدرس بتتابعه، هتلاقيه هنا.",

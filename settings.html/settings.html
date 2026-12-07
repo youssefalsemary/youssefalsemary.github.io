@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإعدادات | حبر وعقل</title>
+<meta name="description" content="غيّر شكل حبر وعقل: داكن أو فاتح، وفعّل الإشعارات.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<script>try{var t=localStorage.getItem('hwa-theme')||'dark';var q=new URLSearchParams(location.search).get('theme');if(q)t=q;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+</head>
+<body data-page="account" data-title="الإعدادات" data-back="1">
+<div class="app">
+  <main class="page">
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">المظهر</h2></div>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-opt" data-mode="light">
+          <span class="prev light"></span><span>فاتح</span><span class="tick" data-ico="check"></span>
+        </button>
+        <button type="button" class="theme-opt" data-mode="dark">
+          <span class="prev dark"></span><span>داكن</span><span class="tick" data-ico="check"></span>
+        </button>
+        <button type="button" class="theme-opt" data-mode="auto">
+          <span class="prev auto"></span><span>تلقائي</span><span class="tick" data-ico="check"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">الإشعارات</h2></div>
+      <div class="list">
+        <div class="switch-row">
+          <span class="ri" data-ico="bell" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface-3);color:var(--gold)"></span>
+          <div class="rgrow">
+            <span class="rtitle">إشعارات الفيديوهات الجديدة</span>
+            <p class="rsub" id="perm-state">—</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="notify-toggle" aria-label="تشغيل الإشعارات"><span class="track"></span></label>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:8px">الإشعارات بتيجي من المتصفح نفسه، ولو رفضتها مرة لازم تسمح بيها من إعدادات المتصفح.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">عن الموقع</h2></div>
+      <div class="list">
+        <a class="row" href="about.html"><span class="ri" data-ico="info"></span><span class="rgrow"><span class="rtitle">عن حبر وعقل</span><span class="rsub">النسخة ١.٠.٠</span></span><span class="rchev" data-ico="chevron"></span></a>
+        <a class="row" href="privacy.html"><span class="ri" data-ico="shield"></span><span class="rgrow"><span class="rtitle">الخصوصية والأمان</span></span><span class="rchev" data-ico="chevron"></span></a>
+        <a class="row" href="legal.html"><span class="ri" data-ico="files"></span><span class="rgrow"><span class="rtitle">المعلومات القانونية</span></span><span class="rchev" data-ico="chevron"></span></a>
+        <a class="row" href="contact.html"><span class="ri" data-ico="whatsapp"></span><span class="rgrow"><span class="rtitle">تواصل معنا</span></span><span class="rchev" data-ico="chevron"></span></a>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <p>© <span data-year></span> حبر وعقل</p>
+  </footer>
+</div>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({ appId: "896c6116-fa12-478d-965a-c56154c9d2ed", promptOptions: { slidedown: { enabled: false } } });
+  });
+</script>
+<script src="app.js?v=5"></script>
+<script src="settings.js?v=5"></script>
+</body>
+</html>

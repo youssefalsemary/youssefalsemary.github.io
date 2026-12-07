@@ -120,6 +120,17 @@
     });
   });
 
+  var delBtn = document.getElementById("delete-account");
+  if (delBtn) delBtn.addEventListener("click", function () {
+    if (!confirm("متأكد إنك عايز تحذف حسابك؟ البيانات هتتشال خالص ومش هترجع.")) return;
+    call("/delete-account", {}).then(function () {
+      localStorage.removeItem(TOKEN_KEY);
+      showForms();
+      setMode("signup");
+      say("تم حذف الحساب.", "ok");
+    });
+  });
+
   // ---------- الدخول بحساب جوجل ----------
   function onGoogleCredential(resp) {
     if (!resp || !resp.credential) return;

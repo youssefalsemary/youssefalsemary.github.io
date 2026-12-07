@@ -33,6 +33,7 @@
 .who.is-on { display: block; }
 .who .phone { font-size: 18px; font-weight: 700; color: var(--green-900); direction: ltr; text-align: right; }
 .logout { margin-top: 16px; border: 1.5px solid #c9c2ae; background: transparent; color: #5b5546; font-family: inherit; font-size: 14px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.danger { margin-right: 8px; border-color: #f0c2bb; color: #8b1e12; }
 .or { display: flex; align-items: center; gap: 10px; margin: 20px 0 14px; color: #9a927e; font-size: 13px; }
 .or::before, .or::after { content: ""; flex: 1; height: 1px; background: #e6dfcc; }
 #gsi-button { display: flex; justify-content: center; min-height: 40px; }
@@ -63,6 +64,7 @@
       <p class="phone" id="who-phone"></p>
       <p class="who-sub" id="who-email"></p>
       <button type="button" class="logout" id="logout">تسجيل الخروج</button>
+      <button type="button" class="logout danger" id="delete-account">حذف الحساب</button>
     </div>
 
     <div id="auth-forms">

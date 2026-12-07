@@ -191,6 +191,17 @@ export default {
         return json({ ok: true, user: publicUser(row) }, 200, c);
       }
 
+      if (url.pathname === "/delete-account" && request.method === "POST") {
+        const auth = request.headers.get("Authorization") || "";
+        const token = auth.replace(/^Bearer\s+/i, "").trim();
+        if (!token) return bad("unauthorized", c, 401);
+        const row = await env.DB.prepare("SELECT user_id FROM sessions WHERE token = ?").bind(token).first();
+        if (!row) return bad("unauthorized", c, 401);
+        await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id).run();
+        await env.DB.prepare("DELETE FROM users WHERE id = ?").bind(row.user_id).run();
+        return json({ ok: true }, 200, c);
+      }
+
       if (url.pathname === "/logout" && request.method === "POST") {
         const auth = request.headers.get("Authorization") || "";
         const token = auth.replace(/^Bearer\s+/i, "").trim();

@@ -115,7 +115,12 @@ async function newSession(env, userId) {
   return token;
 }
 function publicUser(row) {
-  return { phone: row.phone || "", name: row.name || "", email: row.email || "" };
+  return {
+    id: row.id || row.user_id || null,
+    phone: row.phone || "",
+    name: row.name || "",
+    email: row.email || ""
+  };
 }
 
 export default {
@@ -145,7 +150,7 @@ export default {
         const res = await env.DB.prepare("INSERT INTO users (phone, name, salt, hash, created_at) VALUES (?, ?, ?, ?, ?)").bind(phone, name, salt, hash, now).run();
         const userId = res.meta.last_row_id;
         const token = await newSession(env, userId);
-        return json({ ok: true, token, user: { phone, name, email: "" } }, 201, c);
+        return json({ ok: true, token, user: publicUser({ id: userId, phone, name, email: "" }) }, 201, c);
       }
 
       if (url.pathname === "/login" && request.method === "POST") {
@@ -185,9 +190,24 @@ export default {
         const auth = request.headers.get("Authorization") || "";
         const token = auth.replace(/^Bearer\s+/i, "").trim();
         if (!token) return bad("unauthorized", c, 401);
-        const row = await env.DB.prepare("SELECT s.user_id, u.phone, u.name, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(token).first();
+        const row = await env.DB.prepare("SELECT u.id, s.user_id, u.phone, u.name, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(token).first();
         if (!row) return bad("unauthorized", c, 401);
         await env.DB.prepare("UPDATE sessions SET last_seen = ? WHERE token = ?").bind(new Date().toISOString(), token).run();
+        return json({ ok: true, user: publicUser(row) }, 200, c);
+      }
+
+      if (url.pathname === "/update-profile" && request.method === "POST") {
+        const auth = request.headers.get("Authorization") || "";
+        const token = auth.replace(/^Bearer\s+/i, "").trim();
+        if (!token) return bad("unauthorized", c, 401);
+        const sess = await env.DB.prepare("SELECT user_id FROM sessions WHERE token = ?").bind(token).first();
+        if (!sess) return bad("unauthorized", c, 401);
+        let body = {};
+        try { body = await request.json(); } catch (e) { body = {}; }
+        const name = String(body.name == null ? "" : body.name).trim().slice(0, 40);
+        if (name.length < 2) return bad("name_invalid", c, 400);
+        await env.DB.prepare("UPDATE users SET name = ? WHERE id = ?").bind(name, sess.user_id).run();
+        const row = await env.DB.prepare("SELECT id, phone, name, email FROM users WHERE id = ?").bind(sess.user_id).first();
         return json({ ok: true, user: publicUser(row) }, 200, c);
       }
 

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /account.html
 
 Sitemap: https://youssefalsemary.github.io/sitemap.xml

@@ -1,22 +1,32 @@
-// حبر وعقل — صفحة الحساب: تليفون + باسورد، أو الدخول بحساب جوجل
+/* صفحة الحساب: تليفون + باسورد، أو الدخول بحساب جوجل */
 (function () {
-  var API = "https://hwa-auth.7aooa6.workers.dev";
+  "use strict";
+  var H = window.HWA;
   var GOOGLE_CLIENT_ID = "398728803064-fgckve8fub7nmpkjlgkqcla98uij1mto.apps.googleusercontent.com";
-  var TOKEN_KEY = "hwa-token";
-  var yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  var mode = "signup";
-  var tabSignup = document.getElementById("tab-signup");
+  var guest = document.getElementById("guest");
+  var member = document.getElementById("member");
   var tabLogin = document.getElementById("tab-login");
+  var tabSignup = document.getElementById("tab-signup");
   var nameField = document.getElementById("name-field");
-  var submit = document.getElementById("submit");
   var form = document.getElementById("form");
   var msg = document.getElementById("msg");
-  var who = document.getElementById("who");
-  var whoPhone = document.getElementById("who-phone");
-  var whoEmail = document.getElementById("who-email");
-  var authForms = document.getElementById("auth-forms");
+  var submit = document.getElementById("submit");
+  var mode = "login";
+
+  var ERRORS = {
+    phone_invalid: "الرقم مش مظبوط. اكتب رقم مصري ١١ رقم يبدأ بـ ٠١٠ أو ٠١١ أو ٠١٢ أو ٠١٥.",
+    password_short: "الباسورد لازم ٨ حروف أو أرقام على الأقل.",
+    password_long: "الباسورد طويل جدًا.",
+    phone_taken: "الرقم ده معمول بيه حساب قبل كده. جرّب تدخل.",
+    wrong_credentials: "الرقم أو الباسورد غلط.",
+    google_invalid: "الدخول بجوجل ماقبلش. جرّب تاني.",
+    missing_credential: "الدخول بجوجل ماقبلش. جرّب تاني.",
+    rate_limited: "محاولات كتير. استنى ١٠ دقايق وجرّب تاني.",
+    network: "مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.",
+    server_error: "حصلت مشكلة عندنا. جرّب تاني بعد شوية."
+  };
+  function errText(code) { return ERRORS[code] || ERRORS.server_error; }
 
   function say(text, kind) {
     msg.className = "msg " + (kind || "err");
@@ -24,64 +34,35 @@
   }
   function clearMsg() { msg.className = "msg"; msg.textContent = ""; }
 
-  var ERRORS = {
-    phone_invalid: "الرقم مش مظبوط. اكتب رقم مصري 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.",
-    password_short: "الباسورد لازم 8 حروف أو أرقام على الأقل.",
-    password_long: "الباسورد طويل جدًا.",
-    phone_taken: "الرقم ده معمول بيه حساب قبل كده. جرّب تدخل.",
-    wrong_credentials: "الرقم أو الباسورد غلط.",
-    google_invalid: "الدخول بجوجل ماقبلش. جرّب تاني.",
-    missing_credential: "الدخول بجوجل ماقبلش. جرّب تاني.",
-    rate_limited: "محاولات كتير. استنى 10 دقايق وجرّب تاني.",
-    network: "مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.",
-    server_error: "حصلت مشكلة عندنا. جرّب تاني بعد شوية."
-  };
-  function errText(code) { return ERRORS[code] || ERRORS.server_error; }
-
   function setMode(next) {
     mode = next;
     clearMsg();
     var signup = next === "signup";
-    tabSignup.classList.toggle("is-on", signup);
     tabLogin.classList.toggle("is-on", !signup);
-    nameField.style.display = signup ? "" : "none";
-    submit.textContent = signup ? "اعمل الحساب" : "دخول";
+    tabSignup.classList.toggle("is-on", signup);
+    nameField.hidden = !signup;
+    submit.textContent = signup ? "إنشاء الحساب" : "دخول";
     document.getElementById("password").setAttribute("autocomplete", signup ? "new-password" : "current-password");
   }
 
-  function showUser(user) {
-    whoPhone.textContent = user.phone || "";
-    whoPhone.style.display = user.phone ? "" : "none";
-    var line = "";
-    if (user.name) line = user.name;
-    if (user.email) line = line ? line + " · " + user.email : user.email;
-    whoEmail.textContent = line;
-    whoEmail.style.display = line ? "" : "none";
-    who.classList.add("is-on");
-    authForms.style.display = "none";
+  function showMember(user) {
+    guest.hidden = true;
+    member.hidden = false;
+    document.getElementById("who-name").textContent = user.name || "مستخدم حبر وعقل";
+    document.getElementById("who-id").textContent = user.id ? "ID: " + user.id : "";
+    var bits = [];
+    if (user.phone) bits.push(user.phone);
+    if (user.email) bits.push(user.email);
+    document.getElementById("who-contact").textContent = bits.join(" · ");
   }
-  function showForms() {
-    who.classList.remove("is-on");
-    authForms.style.display = "";
-  }
-
-  function call(path, body) {
-    var opts = { method: body ? "POST" : "GET", headers: {} };
-    if (body) {
-      opts.headers["content-type"] = "application/json";
-      opts.body = JSON.stringify(body);
-    }
-    var token = localStorage.getItem(TOKEN_KEY);
-    if (token) opts.headers["authorization"] = "Bearer " + token;
-    return fetch(API + path, opts).then(function (r) {
-      return r.json().catch(function () { return { error: "server_error" }; }).then(function (data) {
-        return { ok: r.ok, data: data };
-      });
-    }).catch(function () { return { ok: false, data: { error: "network" } }; });
+  function showGuest() {
+    member.hidden = true;
+    guest.hidden = false;
+    setMode("login");
   }
 
-  tabSignup.addEventListener("click", function () { setMode("signup"); });
   tabLogin.addEventListener("click", function () { setMode("login"); });
+  tabSignup.addEventListener("click", function () { setMode("signup"); });
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -92,16 +73,17 @@
     if (!phone) { say("اكتب رقم التليفون."); return; }
     if (password.length < 8) { say(ERRORS.password_short); return; }
     submit.disabled = true;
+    var label = submit.textContent;
     submit.textContent = "لحظة…";
     var path = mode === "signup" ? "/signup" : "/login";
     var payload = mode === "signup" ? { phone: phone, password: password, name: name } : { phone: phone, password: password };
-    call(path, payload).then(function (res) {
+    H.api.call(path, payload).then(function (res) {
       submit.disabled = false;
-      submit.textContent = mode === "signup" ? "اعمل الحساب" : "دخول";
+      submit.textContent = label;
       if (res.ok && res.data.token) {
-        localStorage.setItem(TOKEN_KEY, res.data.token);
-        showUser(res.data.user);
-        say(mode === "signup" ? "تم إنشاء الحساب. أهلاً بيك." : "أهلاً بيك تاني.", "ok");
+        H.api.setToken(res.data.token);
+        showMember(res.data.user || {});
+        H.toast(mode === "signup" ? "تم إنشاء الحساب. أهلاً بيك" : "أهلاً بيك تاني");
       } else {
         say(errText(res.data && res.data.error));
       }
@@ -109,45 +91,37 @@
   });
 
   document.getElementById("logout").addEventListener("click", function () {
-    call("/logout", {}).then(function () {
-      localStorage.removeItem(TOKEN_KEY);
-      if (window.google && google.accounts && google.accounts.id) {
-        google.accounts.id.disableAutoSelect();
-      }
-      showForms();
-      setMode("login");
+    H.api.call("/logout", {}).then(function () {
+      H.api.setToken(null);
+      if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
+      showGuest();
       say("تم تسجيل الخروج.", "ok");
     });
   });
 
-  var delBtn = document.getElementById("delete-account");
-  if (delBtn) delBtn.addEventListener("click", function () {
+  document.getElementById("delete-account").addEventListener("click", function () {
     if (!confirm("متأكد إنك عايز تحذف حسابك؟ البيانات هتتشال خالص ومش هترجع.")) return;
-    call("/delete-account", {}).then(function () {
-      localStorage.removeItem(TOKEN_KEY);
-      showForms();
-      setMode("signup");
+    H.api.call("/delete-account", {}).then(function () {
+      H.api.setToken(null);
+      showGuest();
       say("تم حذف الحساب.", "ok");
     });
   });
 
-  // ---------- الدخول بحساب جوجل ----------
+  // ---------- جوجل ----------
   function onGoogleCredential(resp) {
     if (!resp || !resp.credential) return;
     clearMsg();
-    say("بنكمّل الدخول…", "ok");
-    call("/google", { credential: resp.credential }).then(function (res) {
+    H.api.call("/google", { credential: resp.credential }).then(function (res) {
       if (res.ok && res.data.token) {
-        localStorage.setItem(TOKEN_KEY, res.data.token);
-        showUser(res.data.user);
-        say("أهلاً بيك.", "ok");
+        H.api.setToken(res.data.token);
+        showMember(res.data.user || {});
+        H.toast("أهلاً بيك");
       } else {
-        showForms();
         say(errText(res.data && res.data.error));
       }
     });
   }
-
   var tries = 0;
   function initGoogle() {
     var btn = document.getElementById("gsi-button");
@@ -167,7 +141,7 @@
       });
       google.accounts.id.renderButton(btn, {
         type: "standard",
-        theme: "outline",
+        theme: document.documentElement.dataset.theme === "light" ? "outline" : "filled_black",
         size: "large",
         shape: "pill",
         text: "continue_with",
@@ -178,13 +152,16 @@
       btn.style.display = "none";
     }
   }
-  initGoogle();
 
-  var token = localStorage.getItem(TOKEN_KEY);
-  if (token) {
-    call("/me").then(function (res) {
-      if (res.ok && res.data.user) { showUser(res.data.user); }
-      else { localStorage.removeItem(TOKEN_KEY); }
+  // ---------- البداية ----------
+  var token = H.api.getToken();
+  if (!token) {
+    showGuest();
+  } else {
+    H.api.call("/me").then(function (res) {
+      if (res.ok && res.data.user) showMember(res.data.user);
+      else { H.api.setToken(null); showGuest(); }
     });
   }
+  initGoogle();
 })();

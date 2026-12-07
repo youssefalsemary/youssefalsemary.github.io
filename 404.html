@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الصفحة مش موجودة | حبر وعقل</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
+<script>try{var t=localStorage.getItem('hwa-theme')||'dark';var q=new URLSearchParams(location.search).get('theme');if(q)t=q;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
 </head>
-<body>
-<main>
-  <section class="page">
-    <h1>الصفحة مش موجودة</h1>
-    <p>يمكن اللينك غلط أو الصفحة اتشالت.</p>
-    <p><a class="btn" href="/">ارجع للرئيسية</a></p>
-  </section>
-</main>
+<body data-page="home" data-title="الصفحة مش موجودة" data-back="1">
+<div class="app">
+  <main class="page">
+    <div class="empty" style="margin-top:20px">
+      <strong>الصفحة مش موجودة</strong>
+      <span>يمكن اللينك قديم أو اتكتب غلط.</span>
+      <a class="btn btn-primary" href="index.html">ارجع للرئيسية</a>
+    </div>
+  </main>
+</div>
+<script src="app.js?v=5"></script>
 </body>
 </html>

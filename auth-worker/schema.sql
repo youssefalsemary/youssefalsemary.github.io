@@ -1,9 +1,11 @@
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  phone TEXT UNIQUE NOT NULL,
+  phone TEXT UNIQUE,
+  google_sub TEXT UNIQUE,
+  email TEXT,
   name TEXT,
-  salt TEXT NOT NULL,
-  hash TEXT NOT NULL,
+  salt TEXT,
+  hash TEXT,
   created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sessions (

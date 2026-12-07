@@ -33,6 +33,11 @@
 .who.is-on { display: block; }
 .who .phone { font-size: 18px; font-weight: 700; color: var(--green-900); direction: ltr; text-align: right; }
 .logout { margin-top: 16px; border: 1.5px solid #c9c2ae; background: transparent; color: #5b5546; font-family: inherit; font-size: 14px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.or { display: flex; align-items: center; gap: 10px; margin: 20px 0 14px; color: #9a927e; font-size: 13px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: #e6dfcc; }
+#gsi-button { display: flex; justify-content: center; min-height: 40px; }
+.gnote { margin: 10px 0 0; font-size: 12px; color: #8a8371; text-align: center; line-height: 1.6; }
+.who .who-sub { font-size: 14px; color: #6b6455; margin: 4px 0 0; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -51,11 +56,12 @@
 <main class="account-wrap">
   <section class="account-card">
     <h1>حسابك في حبر وعقل</h1>
-    <p class="sub">بتليفونك وباسورد بس. من غير رسايل ولا أكواد ولا إيميل.</p>
+    <p class="sub">بتليفونك وباسورد، أو بحساب جوجل. من غير رسايل ولا أكواد.</p>
 
     <div class="who" id="who">
       <p class="sub">انت داخل بحساب:</p>
       <p class="phone" id="who-phone"></p>
+      <p class="who-sub" id="who-email"></p>
       <button type="button" class="logout" id="logout">تسجيل الخروج</button>
     </div>
 
@@ -83,6 +89,10 @@
         <button type="submit" class="submit" id="submit">اعمل الحساب</button>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
       </form>
+
+      <div class="or">أو</div>
+      <div id="gsi-button"></div>
+      <p class="gnote">الدخول بجوجل بياخد اسمك وإيميلك بس، ومش بنشوف باسورد جوجل.</p>
     </div>
   </section>
 </main>
@@ -91,6 +101,7 @@
   <p>© <span id="year"></span> حبر وعقل</p>
 </footer>
 
-<script src="account.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="account.js?v=2"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
-// حبر وعقل — صفحة الحساب: تليفون + باسورد
+// حبر وعقل — صفحة الحساب: تليفون + باسورد، أو الدخول بحساب جوجل
 (function () {
   var API = "https://hwa-auth.7aooa6.workers.dev";
+  var GOOGLE_CLIENT_ID = "398728803064-fgckve8fub7nmpkjlgkqcla98uij1mto.apps.googleusercontent.com";
   var TOKEN_KEY = "hwa-token";
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -14,6 +15,7 @@
   var msg = document.getElementById("msg");
   var who = document.getElementById("who");
   var whoPhone = document.getElementById("who-phone");
+  var whoEmail = document.getElementById("who-email");
   var authForms = document.getElementById("auth-forms");
 
   function say(text, kind) {
@@ -28,6 +30,8 @@
     password_long: "الباسورد طويل جدًا.",
     phone_taken: "الرقم ده معمول بيه حساب قبل كده. جرّب تدخل.",
     wrong_credentials: "الرقم أو الباسورد غلط.",
+    google_invalid: "الدخول بجوجل ماقبلش. جرّب تاني.",
+    missing_credential: "الدخول بجوجل ماقبلش. جرّب تاني.",
     rate_limited: "محاولات كتير. استنى 10 دقايق وجرّب تاني.",
     network: "مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.",
     server_error: "حصلت مشكلة عندنا. جرّب تاني بعد شوية."
@@ -46,7 +50,13 @@
   }
 
   function showUser(user) {
-    whoPhone.textContent = user.phone;
+    whoPhone.textContent = user.phone || "";
+    whoPhone.style.display = user.phone ? "" : "none";
+    var line = "";
+    if (user.name) line = user.name;
+    if (user.email) line = line ? line + " · " + user.email : user.email;
+    whoEmail.textContent = line;
+    whoEmail.style.display = line ? "" : "none";
     who.classList.add("is-on");
     authForms.style.display = "none";
   }
@@ -101,11 +111,63 @@
   document.getElementById("logout").addEventListener("click", function () {
     call("/logout", {}).then(function () {
       localStorage.removeItem(TOKEN_KEY);
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
       showForms();
       setMode("login");
       say("تم تسجيل الخروج.", "ok");
     });
   });
+
+  // ---------- الدخول بحساب جوجل ----------
+  function onGoogleCredential(resp) {
+    if (!resp || !resp.credential) return;
+    clearMsg();
+    say("بنكمّل الدخول…", "ok");
+    call("/google", { credential: resp.credential }).then(function (res) {
+      if (res.ok && res.data.token) {
+        localStorage.setItem(TOKEN_KEY, res.data.token);
+        showUser(res.data.user);
+        say("أهلاً بيك.", "ok");
+      } else {
+        showForms();
+        say(errText(res.data && res.data.error));
+      }
+    });
+  }
+
+  var tries = 0;
+  function initGoogle() {
+    var btn = document.getElementById("gsi-button");
+    if (!btn) return;
+    if (!(window.google && google.accounts && google.accounts.id)) {
+      tries += 1;
+      if (tries < 40) setTimeout(initGoogle, 250);
+      return;
+    }
+    try {
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: onGoogleCredential,
+        ux_mode: "popup",
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+      google.accounts.id.renderButton(btn, {
+        type: "standard",
+        theme: "outline",
+        size: "large",
+        shape: "pill",
+        text: "continue_with",
+        locale: "ar",
+        width: 280
+      });
+    } catch (e) {
+      btn.style.display = "none";
+    }
+  }
+  initGoogle();
 
   var token = localStorage.getItem(TOKEN_KEY);
   if (token) {

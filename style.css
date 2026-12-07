@@ -275,3 +275,64 @@ main { padding-bottom: 10px; }
 /* مش بنستخدم نافذة OneSignal الإنجليزية — عندنا شريط عربي */
 #onesignal-slidedown-container,
 .onesignal-slidedown-container { display: none !important; }
+
+/* المواد (عربي / إنجليزي) — كل مادة فيها قنواتها */
+.section-sub { margin: -4px 0 18px; color: var(--muted); font-size: 15px; }
+.subjects { display: grid; gap: 14px; }
+.subject {
+  background: var(--card);
+  border: 1px solid #e6dfcc;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(10,61,41,.06);
+  overflow: hidden;
+}
+.subject-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+  background: linear-gradient(135deg, rgba(20,104,74,.07), rgba(216,180,95,.12));
+}
+.subject-head::-webkit-details-marker { display: none; }
+.subject-name { font-weight: 900; font-size: 18px; color: var(--green-800); }
+.subject-meta { margin-inline-start: auto; color: var(--muted); font-size: 13px; font-weight: 700; }
+.subject-caret { color: var(--gold-deep); font-size: 14px; transition: transform .2s ease; }
+.subject[open] > .subject-head { border-bottom: 1px solid #efe9d9; }
+.subject[open] .subject-caret { transform: rotate(180deg); }
+.subject > .channels-list { padding: 14px 14px 16px; }
+.subject .channel-card { box-shadow: 0 4px 14px rgba(10,61,41,.07); }
+
+/* تصفية نوع الدرس جوه المادة */
+.type-filter { display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 2px; scrollbar-width: thin; }
+.type-chip {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-800);
+  background: #fff;
+  border: 1px solid #e0d8c4;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.type-chip.is-on { background: var(--green-700); border-color: var(--green-700); color: var(--gold-soft); }
+.type-tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold-deep);
+  background: rgba(216,180,95,.2);
+  border-radius: 999px;
+  padding: 1px 8px;
+  vertical-align: middle;
+}
+.channel-count { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+a.channel-handle { color: var(--green-600); text-decoration: none; direction: ltr; display: inline-block; }
+a.channel-handle:hover { text-decoration: underline; }
+.channel-card.is-target { box-shadow: 0 0 0 3px rgba(216,180,95,.6); }
+.filter-empty { padding: 6px 2px 0; font-size: 14px; }

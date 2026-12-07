@@ -1,9 +1,9 @@
-// حبر وعقل — عرض القنوات والفيديوهات
+// حبر وعقل — القنوات مقسّمة على المواد، وكل مادة فيها قنواتها وفيديوهاتها
 (function () {
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  var list = document.getElementById("channels-list");
+  var list = document.getElementById("subjects-list");
   if (!list) return;
 
   var THUMB = function (id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; };
@@ -12,11 +12,34 @@
       "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
   };
 
+  var SUBJECTS = {
+    arabic: { name: "اللغة العربية", sub: "تانية بكالوريا ٢٠٢٧" },
+    english: { name: "اللغة الإنجليزية", sub: "تانية بكالوريا ٢٠٢٧" }
+  };
+  var SUBJECT_ORDER = ["arabic", "english"];
+
+  var LESSON_TYPES = {};
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text) n.textContent = text;
     return n;
+  }
+  function arNum(n) {
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+  }
+  function videoWord(n) {
+    if (n === 1) return "فيديو واحد";
+    if (n === 2) return "فيديوهان";
+    if (n >= 3 && n <= 10) return arNum(n) + " فيديوهات";
+    return arNum(n) + " فيديو";
+  }
+  function channelWord(n) {
+    if (n === 1) return "قناة واحدة";
+    if (n === 2) return "قناتان";
+    if (n >= 3 && n <= 10) return arNum(n) + " قنوات";
+    return arNum(n) + " قناة";
   }
 
   function playerFor(card, video) {
@@ -48,7 +71,6 @@
     b.appendChild(play);
     return b;
   }
-
 
   function withOneSignal(cb) {
     if (window.OneSignal && window.OneSignal.User) { cb(window.OneSignal); return; }
@@ -126,6 +148,7 @@
   function renderChannel(ch) {
     var card = el("article", "channel-card");
     card.dataset.channel = ch.id;
+    card.id = ch.id;
 
     var head = el("header", "channel-head");
     var avatar = document.createElement("img");
@@ -137,13 +160,21 @@
     avatar.height = 54;
     var titles = el("div", "channel-titles");
     titles.appendChild(el("h3", "channel-name", ch.name));
-    if (ch.handle) titles.appendChild(el("p", "channel-handle", ch.handle));
+    if (ch.handle) {
+      var link = el("a", "channel-handle", ch.handle);
+      link.href = ch.url || ("https://www.youtube.com/" + ch.handle);
+      link.target = "_blank";
+      link.rel = "noopener";
+      titles.appendChild(link);
+    }
+    var vids = ch.videos || [];
+    titles.appendChild(el("p", "channel-count", videoWord(vids.length)));
     head.appendChild(avatar);
     head.appendChild(titles);
     head.appendChild(followButton(ch));
     card.appendChild(head);
 
-    var videos = (ch.videos || []).slice(0, 6);
+    var videos = vids.slice(0, 6);
     var player = el("div", "player");
     if (videos.length) {
       var first = videos[0];
@@ -166,7 +197,13 @@
         thumb.alt = "";
         thumb.loading = "lazy";
         chip.appendChild(thumb);
-        chip.appendChild(el("span", null, v.title || ""));
+        var text = el("span", null, v.title || "");
+        var kind = LESSON_TYPES[v.id];
+        if (kind) {
+          var tag = el("em", "type-tag", kind);
+          text.appendChild(tag);
+        }
+        chip.appendChild(text);
         chip.addEventListener("click", function () { playerFor(card, v); });
         li.appendChild(chip);
         ul.appendChild(li);
@@ -176,23 +213,162 @@
     return card;
   }
 
+  function sortChannels(chs) {
+    return chs.slice().sort(function (a, b) {
+      var d = (b.videos || []).length - (a.videos || []).length;
+      if (d !== 0) return d;
+      return String(a.name).localeCompare(String(b.name), "ar");
+    });
+  }
+
+  var subjects = {};   // key -> {details, listEl, channels, rendered}
+
+  var TYPE_ORDER = ["نحو", "بلاغة", "أدب وقصص", "نصوص وقراءة", "مراجعات"];
+
+  function typesIn(channels) {
+    var seen = [];
+    channels.forEach(function (ch) {
+      (ch.videos || []).forEach(function (v) {
+        var k = LESSON_TYPES[v.id];
+        if (k && seen.indexOf(k) === -1) seen.push(k);
+      });
+    });
+    return TYPE_ORDER.filter(function (t) { return seen.indexOf(t) !== -1; })
+      .concat(seen.filter(function (t) { return TYPE_ORDER.indexOf(t) === -1; }));
+  }
+
+  function applyFilter(key) {
+    var s = subjects[key];
+    if (!s) return;
+    var f = s.filter || null;
+    s.listEl.querySelectorAll(".channel-card").forEach(function (card) {
+      var shown = 0;
+      card.querySelectorAll(".video-chip").forEach(function (chip) {
+        var ok = !f || LESSON_TYPES[chip.dataset.video] === f;
+        chip.hidden = !ok;
+        if (ok) shown++;
+      });
+      card.hidden = shown === 0;
+    });
+    var empty = s.listEl.querySelector(".filter-empty");
+    if (f && s.listEl.querySelectorAll(".channel-card:not([hidden])").length === 0) {
+      if (!empty) s.listEl.appendChild(el("p", "filter-empty loading", "مفيش فيديو من النوع ده في القنوات دي."));
+    } else if (empty) {
+      empty.remove();
+    }
+  }
+
+  function filterBar(key, types) {
+    var wrap = el("div", "type-filter");
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "تصفية حسب نوع الدرس");
+    var opts = ["كل الدروس"].concat(types);
+    opts.forEach(function (t) {
+      var b = el("button", "type-chip" + (t === "كل الدروس" ? " is-on" : ""), t);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        subjects[key].filter = (t === "كل الدروس") ? null : t;
+        wrap.querySelectorAll(".type-chip").forEach(function (o) {
+          o.classList.toggle("is-on", o === b);
+        });
+        if (!subjects[key].rendered) fill(key);
+        applyFilter(key);
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function renderSubject(key, channels) {
+    var meta = SUBJECTS[key] || { name: key, sub: "" };
+    var box = el("details", "subject");
+    box.dataset.subject = key;
+    var head = el("summary", "subject-head");
+    head.appendChild(el("span", "subject-name", meta.name));
+    var parts = [];
+    if (meta.sub) parts.push(meta.sub);
+    parts.push(channelWord(channels.length));
+    head.appendChild(el("span", "subject-meta", parts.join(" · ")));
+    var caret = el("span", "subject-caret", "▾");
+    caret.setAttribute("aria-hidden", "true");
+    head.appendChild(caret);
+    box.appendChild(head);
+
+    var types = typesIn(channels);
+    if (types.length) { box.appendChild(filterBar(key, types)); }
+
+    var inner = el("div", "channels-list");
+    box.appendChild(inner);
+
+    subjects[key] = { details: box, listEl: inner, channels: channels, rendered: false };
+
+    box.addEventListener("toggle", function () {
+      if (box.open && !subjects[key].rendered) { fill(key); }
+    });
+    return box;
+  }
+
+  function fill(key) {
+    var s = subjects[key];
+    if (!s || s.rendered) return;
+    s.listEl.textContent = "";
+    sortChannels(s.channels).forEach(function (ch) { s.listEl.appendChild(renderChannel(ch)); });
+    s.rendered = true;
+    if (s.filter) applyFilter(key);
+  }
+
+  function openChannelFromHash() {
+    var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    if (!id) return;
+    var key = null;
+    Object.keys(subjects).forEach(function (k) {
+      if (subjects[k].channels.some(function (c) { return c.id === id; })) key = k;
+    });
+    if (!key) return;
+    var s = subjects[key];
+    s.details.open = true;
+    fill(key);
+    var card = document.getElementById(id);
+    if (card) {
+      card.classList.add("is-target");
+      setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+    }
+  }
+
   setupNotifyBar();
 
-  fetch("data/channels.json", { cache: "no-cache" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("channels " + r.status);
-      return r.json();
-    })
-    .then(function (channels) {
-      list.textContent = "";
-      if (!channels.length) {
-        list.appendChild(el("p", "loading", "مفيش قنوات لسه."));
-        return;
-      }
-      channels.forEach(function (ch) { list.appendChild(renderChannel(ch)); });
-    })
-    .catch(function () {
-      list.textContent = "";
-      list.appendChild(el("p", "loading", "تعذّر تحميل القنوات. جرّب تحديث الصفحة."));
+  Promise.all([
+    fetch("data/channels.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("data/lesson-types.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+  ]).then(function (res) {
+    var channels = res[0] || [];
+    LESSON_TYPES = res[1] || {};
+
+    var bySubject = {};
+    channels.forEach(function (ch) {
+      var k = ch.subject || "other";
+      (bySubject[k] = bySubject[k] || []).push(ch);
     });
+    var order = SUBJECT_ORDER.filter(function (k) { return bySubject[k]; });
+    Object.keys(bySubject).forEach(function (k) {
+      if (order.indexOf(k) === -1) order.push(k);
+    });
+
+    list.textContent = "";
+    if (!order.length) {
+      list.appendChild(el("p", "loading", "مفيش قنوات لسه."));
+      return;
+    }
+    order.forEach(function (k, i) {
+      var box = renderSubject(k, bySubject[k]);
+      if (i === 0) { box.open = true; }
+      list.appendChild(box);
+    });
+    fill(order[0]);
+    openChannelFromHash();
+    window.addEventListener("hashchange", openChannelFromHash);
+  }).catch(function () {
+    list.textContent = "";
+    list.appendChild(el("p", "loading", "تعذّر تحميل القنوات. جرّب تحديث الصفحة."));
+  });
 })();

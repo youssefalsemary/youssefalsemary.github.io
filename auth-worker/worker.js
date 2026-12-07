@@ -1,0 +1,128 @@
+// حبر وعقل — حسابات الزوار: تليفون + باسورد، من غير SMS ولا إيميل
+const ALLOWED = "https://youssefalsemary.github.io";
+const ITER = 100000;
+
+function cors(origin) {
+  const ok = origin === ALLOWED || origin === "http://localhost:8000";
+  return {
+    "Access-Control-Allow-Origin": ok ? origin : ALLOWED,
+    "Access-Control-Allow-Headers": "content-type, authorization",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+}
+function json(obj, status, c) {
+  return new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: Object.assign({ "content-type": "application/json; charset=utf-8" }, c)
+  });
+}
+function hex(buf) {
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function hashPassword(password, saltHex) {
+  const enc = new TextEncoder();
+  const salt = new Uint8Array(saltHex.match(/.{2}/g).map(h => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" }, key, 256);
+  return hex(bits);
+}
+function normPhone(raw) {
+  let s = String(raw || "").replace(/[^\d+]/g, "");
+  if (s.startsWith("+")) s = s.slice(1);
+  if (s.startsWith("0020")) s = s.slice(2);
+  if (s.startsWith("20")) s = "0" + s.slice(2);
+  if (/^1[0125]\d{8}$/.test(s)) s = "0" + s;
+  if (!/^01[0125]\d{8}$/.test(s)) return null;
+  return "+20" + s.slice(1);
+}
+function bad(msg, c, status) { return json({ error: msg }, status || 400, c); }
+
+async function rateLimit(env, key) {
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT n, ts FROM attempts WHERE k = ?").bind(key).first();
+  if (row && now - row.ts < 600) {
+    if (row.n >= 10) return false;
+    await env.DB.prepare("UPDATE attempts SET n = n + 1 WHERE k = ?").bind(key).run();
+  } else {
+    await env.DB.prepare("INSERT INTO attempts (k, n, ts) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = 1, ts = excluded.ts").bind(key, now).run();
+  }
+  return true;
+}
+async function newSession(env, userId) {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const token = hex(bytes);
+  const now = new Date().toISOString();
+  await env.DB.prepare("INSERT INTO sessions (token, user_id, created_at, last_seen) VALUES (?, ?, ?, ?)").bind(token, userId, now, now).run();
+  return token;
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    const c = cors(origin);
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: c });
+    try {
+      if (url.pathname === "/health") return json({ ok: true }, 200, c);
+
+      if (url.pathname === "/signup" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        const phone = normPhone(body.phone);
+        const password = String(body.password || "");
+        const name = String(body.name || "").trim().slice(0, 40);
+        if (!phone) return bad("phone_invalid", c);
+        if (password.length < 8) return bad("password_short", c);
+        if (password.length > 128) return bad("password_long", c);
+        const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+        if (!(await rateLimit(env, "signup:" + ip))) return bad("rate_limited", c, 429);
+        const exists = await env.DB.prepare("SELECT id FROM users WHERE phone = ?").bind(phone).first();
+        if (exists) return bad("phone_taken", c, 409);
+        const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+        const hash = await hashPassword(password, salt);
+        const now = new Date().toISOString();
+        const res = await env.DB.prepare("INSERT INTO users (phone, name, salt, hash, created_at) VALUES (?, ?, ?, ?, ?)").bind(phone, name, salt, hash, now).run();
+        const userId = res.meta.last_row_id;
+        const token = await newSession(env, userId);
+        return json({ ok: true, token, user: { phone, name } }, 201, c);
+      }
+
+      if (url.pathname === "/login" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        const phone = normPhone(body.phone);
+        const password = String(body.password || "");
+        if (!phone) return bad("phone_invalid", c);
+        const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+        if (!(await rateLimit(env, "login:" + ip + ":" + phone))) return bad("rate_limited", c, 429);
+        const user = await env.DB.prepare("SELECT id, phone, name, salt, hash FROM users WHERE phone = ?").bind(phone).first();
+        if (!user) return bad("wrong_credentials", c, 401);
+        const hash = await hashPassword(password, user.salt);
+        if (hash !== user.hash) return bad("wrong_credentials", c, 401);
+        const token = await newSession(env, user.id);
+        return json({ ok: true, token, user: { phone: user.phone, name: user.name } }, 200, c);
+      }
+
+      if (url.pathname === "/me" && request.method === "GET") {
+        const auth = request.headers.get("Authorization") || "";
+        const token = auth.replace(/^Bearer\s+/i, "").trim();
+        if (!token) return bad("unauthorized", c, 401);
+        const row = await env.DB.prepare("SELECT s.user_id, u.phone, u.name FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(token).first();
+        if (!row) return bad("unauthorized", c, 401);
+        await env.DB.prepare("UPDATE sessions SET last_seen = ? WHERE token = ?").bind(new Date().toISOString(), token).run();
+        return json({ ok: true, user: { phone: row.phone, name: row.name } }, 200, c);
+      }
+
+      if (url.pathname === "/logout" && request.method === "POST") {
+        const auth = request.headers.get("Authorization") || "";
+        const token = auth.replace(/^Bearer\s+/i, "").trim();
+        if (token) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
+        return json({ ok: true }, 200, c);
+      }
+
+      return json({ error: "not_found" }, 404, c);
+    } catch (e) {
+      return json({ error: "server_error", detail: String(e).slice(0, 120) }, 500, c);
+    }
+  }
+};

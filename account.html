@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي | حبر وعقل</title>
+<meta name="description" content="سجّل حسابك في حبر وعقل بتليفونك وباسورد، وتابع المدرسين اللي بتحبهم.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.account-wrap { max-width: 480px; margin: 32px auto 60px; padding: 0 16px; }
+.account-card { background: #fff; border: 1px solid #e6dfcc; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(10,61,41,.08); }
+.account-card h1 { font-size: 22px; margin: 0 0 6px; color: var(--green-900); }
+.account-card p.sub { margin: 0 0 18px; color: #6b6455; font-size: 14px; line-height: 1.7; }
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabs button { flex: 1; border: 1.5px solid var(--gold); background: transparent; color: var(--green-800); font-family: inherit; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 999px; cursor: pointer; }
+.tabs button.is-on { background: var(--gold); color: #062a1c; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--green-800); margin-bottom: 6px; }
+.field input { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid #d9d2bf; border-radius: 12px; background: #fffdf6; color: #222; }
+.field input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.field .hint { font-size: 12px; color: #8a8371; margin-top: 5px; }
+.submit { width: 100%; border: 0; background: var(--green-800); color: #fff; font-family: inherit; font-weight: 700; font-size: 16px; padding: 13px; border-radius: 999px; cursor: pointer; margin-top: 4px; }
+.submit[disabled] { opacity: .6; cursor: default; }
+.msg { margin-top: 14px; font-size: 14px; line-height: 1.7; padding: 10px 12px; border-radius: 10px; display: none; }
+.msg.err { display: block; background: #fdecea; color: #8b1e12; border: 1px solid #f5c6c0; }
+.msg.ok { display: block; background: #e8f5ec; color: #0a3d29; border: 1px solid #bfe3ca; }
+.who { display: none; }
+.who.is-on { display: block; }
+.who .phone { font-size: 18px; font-weight: 700; color: var(--green-900); direction: ltr; text-align: right; }
+.logout { margin-top: 16px; border: 1.5px solid #c9c2ae; background: transparent; color: #5b5546; font-family: inherit; font-size: 14px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <img src="assets/logo.jpg" alt="لوجو حبر وعقل" class="brand-logo" width="44" height="44">
+    <span class="brand-name">حبر وعقل</span>
+  </a>
+  <nav class="site-nav">
+    <a href="/">الرئيسية</a>
+    <a href="/about.html">عن الموقع</a>
+    <a href="/privacy.html">الخصوصية</a>
+  </nav>
+</header>
+
+<main class="account-wrap">
+  <section class="account-card">
+    <h1>حسابك في حبر وعقل</h1>
+    <p class="sub">بتليفونك وباسورد بس. من غير رسايل ولا أكواد ولا إيميل.</p>
+
+    <div class="who" id="who">
+      <p class="sub">انت داخل بحساب:</p>
+      <p class="phone" id="who-phone"></p>
+      <button type="button" class="logout" id="logout">تسجيل الخروج</button>
+    </div>
+
+    <div id="auth-forms">
+      <div class="tabs">
+        <button type="button" id="tab-signup" class="is-on">حساب جديد</button>
+        <button type="button" id="tab-login">دخول</button>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="phone">رقم التليفون</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+          <div class="hint">رقم مصري: 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.</div>
+        </div>
+        <div class="field" id="name-field">
+          <label for="name">اسمك (اختياري)</label>
+          <input id="name" name="name" type="text" autocomplete="nickname" maxlength="40" placeholder="الاسم اللي تحب يظهر">
+        </div>
+        <div class="field">
+          <label for="password">الباسورد</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+          <div class="hint">8 حروف أو أرقام على الأقل.</div>
+        </div>
+        <button type="submit" class="submit" id="submit">اعمل الحساب</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> حبر وعقل</p>
+</footer>
+
+<script src="account.js"></script>
+</body>
+</html>

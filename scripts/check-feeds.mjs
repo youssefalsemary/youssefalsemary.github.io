@@ -115,9 +115,12 @@ for (const channel of channels) {
   st.seen = [...videos.map(v => v.id), ...st.seen.filter(id => !videos.some(v => v.id === id))].slice(0, MAX_SEEN);
   state[channel.id] = st;
 
-  const top = videos.slice(0, MAX_VIDEOS);
-  const same = JSON.stringify(channel.videos || []) === JSON.stringify(top);
-  if (!same) { channel.videos = top; changed = true; }
+  // القنوات المثبّتة (اللي يوسف اختار فيديوهاتها بنفسه) منلمسش فيديوهاتها
+  if (!channel.pinned) {
+    const top = videos.slice(0, MAX_VIDEOS);
+    const same = JSON.stringify(channel.videos || []) === JSON.stringify(top);
+    if (!same) { channel.videos = top; changed = true; }
+  }
 }
 
 await fs.writeFile(STATE, JSON.stringify(state, null, 2) + "\n");

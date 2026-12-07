@@ -1,20 +1,23 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حبر وعقل | فيديوهات الشرح في مكان واحد</title>
-<meta name="description" content="حبر وعقل: قنوات الشرح وفيديوهاتها بتشتغل جوه الموقع، من غير ما تسيب الصفحة.">
-<meta property="og:title" content="حبر وعقل">
-<meta property="og:description" content="فيديوهات الشرح كلها في مكان واحد.">
-<meta property="og:image" content="assets/logo.jpg">
+<title>حبر وعقل | منصة تعليمية متكاملة لتانية بكالوريا ٢٠٢٧</title>
+<meta name="description" content="حبر وعقل: منصة تعليمية متكاملة — فيديوهات شرح من قنوات المدرسين، ملفات PDF، وصور، مقسّمة على المواد، لتانية بكالوريا ٢٠٢٧.">
+<meta property="og:title" content="حبر وعقل | منصة تعليمية متكاملة">
+<meta property="og:description" content="فيديوهات الشرح وملفات المراجعة في مكان واحد.">
+<meta property="og:image" content="https://youssefalsemary.github.io/assets/logo.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://youssefalsemary.github.io/">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <style>#onesignal-slidedown-container,.onesignal-slidedown-container{display:none !important;}</style>
+<script>try{var t=localStorage.getItem('hwa-theme')||'dark';var q=new URLSearchParams(location.search).get('theme');if(q)t=q;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -26,52 +29,104 @@
   });
 </script>
 </head>
-<body>
-<header class="site-header">
-  <a class="brand" href="/">
-    <img src="assets/logo.jpg" alt="لوجو حبر وعقل" class="brand-logo" width="44" height="44">
-    <span class="brand-name">حبر وعقل</span>
-  </a>
-  <nav class="site-nav">
-    <a href="/">الرئيسية</a>
-    <a href="/about.html">عن الموقع</a>
-    <a href="/privacy.html">الخصوصية</a>
-    <a href="/account.html">حسابي</a>
-  </nav>
-</header>
+<body data-page="home" data-title="حبر وعقل" data-action="bell">
+<div class="app">
+  <main class="page">
 
-<main>
-  <section class="hero">
-    <img class="hero-logo" src="assets/logo.jpg" alt="لوجو حبر وعقل" width="160" height="160">
-    <h1>حبر وعقل</h1>
-    <p class="hero-sub">فيديوهات الشرح كلها في مكان واحد، وبتشتغل هنا على طول من غير ما تسيب الموقع.</p>
-  </section>
+    <section class="section">
+      <div class="banner">
+        <h2>معاً نحو مستقبل أفضل</h2>
+        <p>تعلّم • اجتهد • حقّق حلمك</p>
+        <div class="banner-dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </section>
 
-  <section class="notify-bar" id="notify-bar" hidden>
-    <div class="notify-bar-text">
-      <strong>عايز يوصلك كل فيديو جديد؟</strong>
-      <span>فعّل الإشعارات، وهنبعتلك أول ما ينزل جديد من المدرسين اللي بتتابعهم.</span>
-    </div>
-    <div class="notify-bar-actions">
-      <button type="button" class="notify-allow" id="notify-allow">فعّل الإشعارات</button>
-      <button type="button" class="notify-later" id="notify-later">مش دلوقتي</button>
-    </div>
-  </section>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">مراحل التعليم</h2>
+      </div>
+      <div class="stage-row" id="stages">
+        <button type="button" class="stage is-soon" data-soon="الابتدائية">
+          <span data-ico="book"></span>
+          <span>الابتدائية</span>
+        </button>
+        <button type="button" class="stage is-soon" data-soon="الإعدادية">
+          <span data-ico="school"></span>
+          <span>الإعدادية</span>
+        </button>
+        <button type="button" class="stage is-soon" data-soon="الثانوية">
+          <span data-ico="graduation"></span>
+          <span>الثانوية</span>
+        </button>
+        <a class="stage is-on" href="channels.html">
+          <span data-ico="medal"></span>
+          <span>البكالوريا</span>
+        </a>
+      </div>
+    </section>
 
-  <section class="channels" id="channels">
-    <h2 class="section-title">القنوات</h2>
-    <p class="section-sub">القنوات مقسّمة على المواد. افتح المادة اللي تهمك، وهتلاقي جواها قنواتها وفيديوهات كل قناة.</p>
-    <div class="subjects" id="subjects-list">
-      <p class="loading">بنجهّز الفيديوهات…</p>
-    </div>
-    <noscript><p class="loading">فعّل الجافاسكريبت في المتصفح علشان تشوف الفيديوهات.</p></noscript>
-  </section>
-</main>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">أقسام سريعة</h2>
+      </div>
+      <div class="quick-grid">
+        <a class="quick" href="videos.html"><span class="qi red" data-ico="video"></span><span>الفيديوهات</span></a>
+        <a class="quick" href="pdfs.html"><span class="qi red" data-ico="files"></span><span>ملفات PDF</span></a>
+        <a class="quick" href="images.html"><span class="qi blue" data-ico="images"></span><span>الصور</span></a>
+        <a class="quick" href="channels.html"><span class="qi green" data-ico="materials"></span><span>المواد</span></a>
+      </div>
+    </section>
 
-<footer class="site-footer">
-  <p>© <span id="year"></span> حبر وعقل</p>
-</footer>
+    <section class="section" id="notify-section">
+      <div class="notify-card" id="notify-card" hidden>
+        <span class="nci" data-ico="bell"></span>
+        <div class="rgrow">
+          <strong>عايز يوصلك كل جديد؟</strong>
+          <p>هنبعتلك أول ما ينزل فيديو من المدرسين اللي بتتابعهم.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="notify-allow">فعّل</button>
+      </div>
+    </section>
 
-<script src="script.js?v=4"></script>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">فيديوهات مختارة</h2>
+        <a class="link-more" href="videos.html">كل الفيديوهات <span data-ico="chevron"></span></a>
+      </div>
+      <div class="rail" id="video-rail">
+        <p class="loading" style="color:var(--muted)">بنجهّز الفيديوهات…</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">المواد</h2>
+        <a class="link-more" href="channels.html">كل القنوات <span data-ico="chevron"></span></a>
+      </div>
+      <div class="list" id="subject-list"></div>
+    </section>
+
+    <section class="section">
+      <div class="list">
+        <a class="row" href="contact.html">
+          <span class="ri" data-ico="whatsapp"></span>
+          <span class="rgrow"><span class="rtitle">تواصل معنا</span><span class="rsub">واتساب أو إيميل، وردّنا في أقرب وقت</span></span>
+          <span class="rchev" data-ico="chevron"></span>
+        </a>
+        <a class="row" href="settings.html">
+          <span class="ri" data-ico="moon"></span>
+          <span class="rgrow"><span class="rtitle">المظهر والإعدادات</span><span class="rsub">داكن أو فاتح، والإشعارات</span></span>
+          <span class="rchev" data-ico="chevron"></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <p>© <span data-year></span> حبر وعقل · <a href="legal.html">المعلومات القانونية</a></p>
+  </footer>
+</div>
+<script src="app.js?v=5"></script>
+<script src="home.js?v=5"></script>
 </body>
 </html>

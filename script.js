@@ -1,208 +1,110 @@
-// حبر وعقل — القنوات مقسّمة على المواد، وكل مادة فيها قنواتها وفيديوهاتها
+/* صفحة المواد: كل مادة فيها قنواتها، وكل قناة فيها فيديوهاتها + زرار متابعة */
 (function () {
-  var yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  var list = document.getElementById("subjects-list");
-  if (!list) return;
-
-  var THUMB = function (id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; };
-  var EMBED = function (id) {
-    return "https://www.youtube-nocookie.com/embed/" + id +
-      "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-  };
-
-  var SUBJECTS = {
-    arabic: { name: "اللغة العربية", sub: "تانية بكالوريا ٢٠٢٧" },
-    english: { name: "اللغة الإنجليزية", sub: "تانية بكالوريا ٢٠٢٧" }
-  };
-  var SUBJECT_ORDER = ["arabic", "english"];
-
-  var LESSON_TYPES = {};
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
-    return n;
-  }
-  function arNum(n) {
-    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
-  }
-  function videoWord(n) {
-    if (n === 1) return "فيديو واحد";
-    if (n === 2) return "فيديوهان";
-    if (n >= 3 && n <= 10) return arNum(n) + " فيديوهات";
-    return arNum(n) + " فيديو";
-  }
-  function channelWord(n) {
-    if (n === 1) return "قناة واحدة";
-    if (n === 2) return "قناتان";
-    if (n >= 3 && n <= 10) return arNum(n) + " قنوات";
-    return arNum(n) + " قناة";
-  }
+  "use strict";
+  var H = window.HWA;
+  var root = document.getElementById("subjects-list");
+  var TYPE_ORDER = ["نحو", "بلاغة", "أدب وقصص", "نصوص وقراءة", "مراجعات"];
+  var subjects = {};
 
   function playerFor(card, video) {
-    var player = card.querySelector(".player");
+    var holder = card.querySelector(".player-frame");
     var iframe = document.createElement("iframe");
-    iframe.src = EMBED(video.id);
+    iframe.src = H.EMBED(video.id);
     iframe.title = video.title || "";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     iframe.loading = "lazy";
-    player.textContent = "";
-    player.appendChild(iframe);
+    holder.textContent = "";
+    holder.appendChild(iframe);
     card.querySelectorAll(".video-chip").forEach(function (chip) {
       chip.setAttribute("aria-current", chip.dataset.video === video.id ? "true" : "false");
     });
+    var meta = card.querySelector("[data-now-playing]");
+    if (meta) meta.textContent = video.title || "";
   }
 
-  function posterButton(video, label) {
-    var b = el("button", "player-poster");
+  function posterButton(video) {
+    var b = H.el("button", "player-poster");
     b.type = "button";
-    b.setAttribute("aria-label", label);
+    b.setAttribute("aria-label", "شغّل " + (video.title || "الفيديو"));
     var img = document.createElement("img");
-    img.src = THUMB(video.id);
+    img.src = H.THUMB(video.id);
     img.alt = "";
     img.loading = "lazy";
-    var play = el("span", "play-icon", "▶");
-    play.setAttribute("aria-hidden", "true");
     b.appendChild(img);
+    var play = H.el("span", "play");
+    play.innerHTML = H.icon("play");
     b.appendChild(play);
     return b;
   }
 
-  function withOneSignal(cb) {
-    if (window.OneSignal && window.OneSignal.User) { cb(window.OneSignal); return; }
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(function (OneSignal) { cb(OneSignal); });
-  }
-
   function followButton(ch) {
-    var b = el("button", "follow-btn", "متابعة");
+    var on = H.follow.is(ch.id);
+    var b = H.el("button", "follow-btn" + (on ? " is-on" : ""), on ? "متابع" : "متابعة");
     b.type = "button";
-    b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", "متابعة " + ch.name);
-    var tagKey = "ch_" + ch.id;
-
-    function paint(on) {
-      b.classList.toggle("is-following", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? "بتتابع ✓" : "متابعة";
-    }
-    function flash(msg) {
-      var old = b.textContent;
-      b.textContent = msg;
-      setTimeout(function () { b.textContent = old; }, 2600);
-    }
-
-    withOneSignal(function (OneSignal) {
-      Promise.resolve(OneSignal.User.getTags()).then(function (tags) {
-        if (tags && tags[tagKey] === "1") paint(true);
-      }).catch(function () {});
-    });
-
     b.addEventListener("click", function () {
-      if (b.classList.contains("is-following")) {
-        withOneSignal(function (OneSignal) {
-          Promise.resolve(OneSignal.User.removeTag(tagKey)).then(function () { paint(false); }).catch(function () { flash("تعذّر الإلغاء"); });
-        });
-        return;
-      }
-      withOneSignal(function (OneSignal) {
-        var ask = OneSignal.Notifications.permission === true
-          ? Promise.resolve(true)
-          : OneSignal.Notifications.requestPermission();
-        Promise.resolve(ask).then(function (granted) {
-          if (!granted) { flash("لازم تسمح بالإشعارات"); return; }
-          return Promise.resolve(OneSignal.User.addTag(tagKey, "1")).then(function () { paint(true); });
-        }).catch(function () { flash("تعذّر التشغيل"); });
-      });
+      var next = !H.follow.is(ch.id);
+      H.follow.set(ch.id, next);
+      b.classList.toggle("is-on", next);
+      b.textContent = next ? "متابع" : "متابعة";
+      H.toast(next ? "هيوصلك كل جديد من " + ch.name : "لغينا المتابعة");
     });
     return b;
   }
 
-  function setupNotifyBar() {
-    var bar = document.getElementById("notify-bar");
-    if (!bar) return;
-    var KEY = "hwa-notify-dismissed";
-    var allow = document.getElementById("notify-allow");
-    var later = document.getElementById("notify-later");
-    function hide() { bar.hidden = true; }
-    withOneSignal(function (OneSignal) {
-      if (OneSignal.Notifications.permission === true) return;
-      if (localStorage.getItem(KEY) === "1") return;
-      bar.hidden = false;
-    });
-    if (later) later.addEventListener("click", function () { localStorage.setItem(KEY, "1"); hide(); });
-    if (allow) allow.addEventListener("click", function () {
-      withOneSignal(function (OneSignal) {
-        Promise.resolve(OneSignal.Notifications.requestPermission()).then(function (granted) {
-          if (granted) { hide(); }
-          else { allow.textContent = "الإشعارات مقفولة من المتصفح"; }
-        }).catch(function () { allow.textContent = "تعذّر التشغيل"; });
-      });
-    });
-  }
-
-  function renderChannel(ch) {
-    var card = el("article", "channel-card");
+  function channelCard(ch, types) {
+    var card = H.el("article", "channel-card");
     card.dataset.channel = ch.id;
     card.id = ch.id;
 
-    var head = el("header", "channel-head");
+    var head = H.el("header", "channel-head");
     var avatar = document.createElement("img");
     avatar.className = "channel-avatar";
     avatar.src = ch.avatar;
     avatar.alt = "لوجو " + ch.name;
     avatar.loading = "lazy";
-    avatar.width = 54;
-    avatar.height = 54;
-    var titles = el("div", "channel-titles");
-    titles.appendChild(el("h3", "channel-name", ch.name));
+    head.appendChild(avatar);
+
+    var titles = H.el("div", "channel-titles");
+    titles.appendChild(H.el("h3", "channel-name", ch.name));
     if (ch.handle) {
-      var link = el("a", "channel-handle", ch.handle);
+      var link = H.el("a", "channel-handle", ch.handle);
       link.href = ch.url || ("https://www.youtube.com/" + ch.handle);
       link.target = "_blank";
       link.rel = "noopener";
       titles.appendChild(link);
     }
     var vids = ch.videos || [];
-    titles.appendChild(el("p", "channel-count", videoWord(vids.length)));
-    head.appendChild(avatar);
+    titles.appendChild(H.el("p", "channel-count", H.videoWord(vids.length)));
     head.appendChild(titles);
     head.appendChild(followButton(ch));
     card.appendChild(head);
 
-    var videos = vids.slice(0, 6);
-    var player = el("div", "player");
-    if (videos.length) {
-      var first = videos[0];
-      var poster = posterButton(first, "شغّل " + (first.title || "الفيديو"));
-      poster.addEventListener("click", function () { playerFor(card, first); });
-      player.appendChild(poster);
+    var list = vids.slice(0, 6);
+    var frame = H.el("div", "player-frame");
+    if (list.length) {
+      var poster = posterButton(list[0]);
+      poster.addEventListener("click", function () { playerFor(card, list[0]); });
+      frame.appendChild(poster);
     }
-    card.appendChild(player);
+    card.appendChild(frame);
 
-    if (videos.length) {
-      var ul = el("ul", "video-list");
-      videos.forEach(function (v) {
+    if (list.length) {
+      var ul = H.el("ul", "video-list");
+      list.forEach(function (v) {
         var li = document.createElement("li");
-        var chip = el("button", "video-chip");
+        var chip = H.el("button", "video-chip");
         chip.type = "button";
         chip.dataset.video = v.id;
         chip.setAttribute("aria-current", "false");
         var thumb = document.createElement("img");
-        thumb.src = THUMB(v.id);
+        thumb.src = H.THUMB(v.id);
         thumb.alt = "";
         thumb.loading = "lazy";
         chip.appendChild(thumb);
-        var text = el("span", null, v.title || "");
-        var kind = LESSON_TYPES[v.id];
-        if (kind) {
-          var tag = el("em", "type-tag", kind);
-          text.appendChild(tag);
-        }
+        var text = H.el("span", null, v.title || "");
+        var kind = types[v.id];
+        if (kind) text.appendChild(H.el("em", "type-tag", kind));
         chip.appendChild(text);
         chip.addEventListener("click", function () { playerFor(card, v); });
         li.appendChild(chip);
@@ -221,15 +123,11 @@
     });
   }
 
-  var subjects = {};   // key -> {details, listEl, channels, rendered}
-
-  var TYPE_ORDER = ["نحو", "بلاغة", "أدب وقصص", "نصوص وقراءة", "مراجعات"];
-
-  function typesIn(channels) {
+  function typesIn(channels, types) {
     var seen = [];
     channels.forEach(function (ch) {
       (ch.videos || []).forEach(function (v) {
-        var k = LESSON_TYPES[v.id];
+        var k = types[v.id];
         if (k && seen.indexOf(k) === -1) seen.push(k);
       });
     });
@@ -244,33 +142,31 @@
     s.listEl.querySelectorAll(".channel-card").forEach(function (card) {
       var shown = 0;
       card.querySelectorAll(".video-chip").forEach(function (chip) {
-        var ok = !f || LESSON_TYPES[chip.dataset.video] === f;
+        var ok = !f || s.types[chip.dataset.video] === f;
         chip.hidden = !ok;
         if (ok) shown++;
       });
       card.hidden = shown === 0;
     });
     var empty = s.listEl.querySelector(".filter-empty");
-    if (f && s.listEl.querySelectorAll(".channel-card:not([hidden])").length === 0) {
-      if (!empty) s.listEl.appendChild(el("p", "filter-empty loading", "مفيش فيديو من النوع ده في القنوات دي."));
+    var visible = s.listEl.querySelectorAll(".channel-card:not([hidden])").length;
+    if (f && visible === 0) {
+      if (!empty) s.listEl.appendChild(H.el("p", "empty", "مفيش فيديو من النوع ده في القنوات دي."));
     } else if (empty) {
       empty.remove();
     }
   }
 
   function filterBar(key, types) {
-    var wrap = el("div", "type-filter");
+    var wrap = H.el("div", "type-filter");
     wrap.setAttribute("role", "group");
     wrap.setAttribute("aria-label", "تصفية حسب نوع الدرس");
-    var opts = ["كل الدروس"].concat(types);
-    opts.forEach(function (t) {
-      var b = el("button", "type-chip" + (t === "كل الدروس" ? " is-on" : ""), t);
+    ["كل الدروس"].concat(types).forEach(function (t) {
+      var b = H.el("button", "type-chip" + (t === "كل الدروس" ? " is-on" : ""), t);
       b.type = "button";
       b.addEventListener("click", function () {
         subjects[key].filter = (t === "كل الدروس") ? null : t;
-        wrap.querySelectorAll(".type-chip").forEach(function (o) {
-          o.classList.toggle("is-on", o === b);
-        });
+        wrap.querySelectorAll(".type-chip").forEach(function (o) { o.classList.toggle("is-on", o === b); });
         if (!subjects[key].rendered) fill(key);
         applyFilter(key);
       });
@@ -279,31 +175,33 @@
     return wrap;
   }
 
-  function renderSubject(key, channels) {
-    var meta = SUBJECTS[key] || { name: key, sub: "" };
-    var box = el("details", "subject");
+  function renderSubject(key, channels, types) {
+    var meta = H.subjectMeta(key, channels);
+    var box = H.el("details", "subject");
     box.dataset.subject = key;
-    var head = el("summary", "subject-head");
-    head.appendChild(el("span", "subject-name", meta.name));
+    box.id = "subj-" + key;
+
+    var head = H.el("summary", "subject-head");
+    head.appendChild(H.el("span", "subject-name", meta.name));
     var parts = [];
     if (meta.sub) parts.push(meta.sub);
-    parts.push(channelWord(channels.length));
-    head.appendChild(el("span", "subject-meta", parts.join(" · ")));
-    var caret = el("span", "subject-caret", "▾");
-    caret.setAttribute("aria-hidden", "true");
+    parts.push(H.channelWord(channels.length));
+    head.appendChild(H.el("span", "subject-meta", parts.join(" · ")));
+    var caret = H.el("span", "subject-caret");
+    caret.innerHTML = H.icon("caret");
     head.appendChild(caret);
     box.appendChild(head);
 
-    var types = typesIn(channels);
-    if (types.length) { box.appendChild(filterBar(key, types)); }
+    var listTypes = typesIn(channels, types);
+    if (listTypes.length) box.appendChild(filterBar(key, listTypes));
 
-    var inner = el("div", "channels-list");
+    var inner = H.el("div", "channels-list");
     box.appendChild(inner);
 
-    subjects[key] = { details: box, listEl: inner, channels: channels, rendered: false };
+    subjects[key] = { details: box, listEl: inner, channels: channels, rendered: false, types: types };
 
     box.addEventListener("toggle", function () {
-      if (box.open && !subjects[key].rendered) { fill(key); }
+      if (box.open && !subjects[key].rendered) fill(key);
     });
     return box;
   }
@@ -312,15 +210,18 @@
     var s = subjects[key];
     if (!s || s.rendered) return;
     s.listEl.textContent = "";
-    sortChannels(s.channels).forEach(function (ch) { s.listEl.appendChild(renderChannel(ch)); });
+    sortChannels(s.channels).forEach(function (ch) {
+      s.listEl.appendChild(channelCard(ch, s.types));
+    });
     s.rendered = true;
     if (s.filter) applyFilter(key);
   }
 
-  function openChannelFromHash() {
+  function openFromHash() {
     var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
     if (!id) return;
     var key = null;
+    if (subjects[id]) key = id;
     Object.keys(subjects).forEach(function (k) {
       if (subjects[k].channels.some(function (c) { return c.id === id; })) key = k;
     });
@@ -328,47 +229,35 @@
     var s = subjects[key];
     s.details.open = true;
     fill(key);
-    var card = document.getElementById(id);
-    if (card) {
-      card.classList.add("is-target");
-      setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
-    }
+    var target = document.getElementById(id) || s.details;
+    setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
   }
 
-  setupNotifyBar();
-
-  Promise.all([
-    fetch("data/channels.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
-    fetch("data/lesson-types.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
-  ]).then(function (res) {
-    var channels = res[0] || [];
-    LESSON_TYPES = res[1] || {};
-
+  H.loadData().then(function (d) {
+    root.textContent = "";
     var bySubject = {};
-    channels.forEach(function (ch) {
+    d.channels.forEach(function (ch) {
       var k = ch.subject || "other";
       (bySubject[k] = bySubject[k] || []).push(ch);
     });
-    var order = SUBJECT_ORDER.filter(function (k) { return bySubject[k]; });
+    var order = H.subjectsOf(d.channels).filter(function (k) { return bySubject[k]; });
     Object.keys(bySubject).forEach(function (k) {
       if (order.indexOf(k) === -1) order.push(k);
     });
-
-    list.textContent = "";
     if (!order.length) {
-      list.appendChild(el("p", "loading", "مفيش قنوات لسه."));
+      root.appendChild(H.el("p", "empty", "مفيش قنوات لسه."));
       return;
     }
     order.forEach(function (k, i) {
-      var box = renderSubject(k, bySubject[k]);
-      if (i === 0) { box.open = true; }
-      list.appendChild(box);
+      var box = renderSubject(k, bySubject[k], d.types);
+      if (i === 0) box.open = true;
+      root.appendChild(box);
     });
     fill(order[0]);
-    openChannelFromHash();
-    window.addEventListener("hashchange", openChannelFromHash);
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
   }).catch(function () {
-    list.textContent = "";
-    list.appendChild(el("p", "loading", "تعذّر تحميل القنوات. جرّب تحديث الصفحة."));
+    root.textContent = "";
+    root.appendChild(H.el("p", "empty", "تعذّر تحميل القنوات. جرّب تحديث الصفحة."));
   });
 })();

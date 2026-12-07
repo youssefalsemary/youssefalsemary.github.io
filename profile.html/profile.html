@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل البيانات | حبر وعقل</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<script>try{var t=localStorage.getItem('hwa-theme')||'dark';var q=new URLSearchParams(location.search).get('theme');if(q)t=q;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+</head>
+<body data-page="account" data-title="تعديل البيانات" data-back="1">
+<div class="app">
+  <main class="page">
+    <div class="card card-pad" id="profile-card">
+      <div class="profile-head">
+        <span class="avatar-ring"><img src="assets/logo.jpg" alt="صورة الحساب"></span>
+        <p class="profile-id" id="who-id"></p>
+      </div>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="p-name">الاسم</label>
+          <input id="p-name" type="text" maxlength="40" autocomplete="name" placeholder="اسمك">
+        </div>
+        <div class="field">
+          <label for="p-phone">رقم التليفون</label>
+          <input id="p-phone" type="tel" readonly>
+          <div class="hint">رقم التليفون مش بيتغير من هنا.</div>
+        </div>
+        <div class="field">
+          <label for="p-email">الإيميل</label>
+          <input id="p-email" type="email" readonly>
+          <div class="hint">الإيميل بيجي من حساب جوجل لو دخلت بيه.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="save">حفظ التعديلات</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <p style="text-align:center;margin-top:14px"><a class="link-more" href="account.html">رجوع لحسابي</a></p>
+  </main>
+  <footer class="site-footer">
+    <p>© <span data-year></span> حبر وعقل</p>
+  </footer>
+</div>
+<script src="app.js?v=5"></script>
+<script src="profile.js?v=5"></script>
+</body>
+</html>

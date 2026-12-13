@@ -336,6 +336,11 @@
     "avatar": "assets/channels/UCTQXqrNHb8fO_zGRswIe01A.jpg",
     "videos": [
       {
+        "id": "jXmRRVgV3oU",
+        "title": "قصة عيسى عليه السلام: الميلاد | قصص الأنبياء #٢٨",
+        "published": "2026-12-13"
+      },
+      {
         "id": "I4uWkttNJM0",
         "title": "من هو العالم الدمشقي صاحب التفسير والتاريخ الكبير؟ | أعلام الإسلام #15",
         "published": "2026-12-12"
@@ -358,11 +363,6 @@
       {
         "id": "-_MfWnHSpOQ",
         "title": "من هو الإمام صاحب ثاني أصح كتب الحديث؟ | أعلام الإسلام #13",
-        "published": "2026-12-10"
-      },
-      {
-        "id": "QTfRDmznfAQ",
-        "title": "قصة يونس عليه السلام | قصص الأنبياء #٢٥",
         "published": "2026-12-10"
       }
     ],
@@ -582,6 +582,11 @@
     "avatar": "assets/channels/UCQCMmdOIToPBV_Mdst6cErA.jpg",
     "videos": [
       {
+        "id": "VE8DRpddop4",
+        "title": "شرح مقالي تانية بكالوريا 2027 | Persuasive & Analytical Essay من الصفر | SKILLS #1",
+        "published": "2026-12-13"
+      },
+      {
         "id": "gc4VzuRtEgo",
         "title": "ذاكر يابنى الله يهديك 🙂",
         "published": "2026-12-10"
@@ -605,11 +610,6 @@
         "id": "Uop1vj5kSPE",
         "title": "مشكلة هتلاقيها عند اغلب طلاب تالتة ثانوي 2027",
         "published": "2026-11-28"
-      },
-      {
-        "id": "FIE0afzmvVY",
-        "title": "سلسلة المعاصر معانا فيها كل اللى محتاجه 😉🤝",
-        "published": "2026-11-25"
       }
     ],
     "subject": "english",

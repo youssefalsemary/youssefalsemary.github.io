@@ -336,6 +336,11 @@
     "avatar": "assets/channels/UCTQXqrNHb8fO_zGRswIe01A.jpg",
     "videos": [
       {
+        "id": "e02trbFbUHY",
+        "title": "من هو التابعي الذي لُقِّب بإمام البصرة؟ | أعلام الإسلام #16",
+        "published": "2026-12-13"
+      },
+      {
         "id": "jXmRRVgV3oU",
         "title": "قصة عيسى عليه السلام: الميلاد | قصص الأنبياء #٢٨",
         "published": "2026-12-13"
@@ -359,11 +364,6 @@
         "id": "QzU6yREXf7Q",
         "title": "قصة زكريا عليه السلام | قصص الأنبياء #٢٦",
         "published": "2026-12-11"
-      },
-      {
-        "id": "-_MfWnHSpOQ",
-        "title": "من هو الإمام صاحب ثاني أصح كتب الحديث؟ | أعلام الإسلام #13",
-        "published": "2026-12-10"
       }
     ],
     "subject": "english",

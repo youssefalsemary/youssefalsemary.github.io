@@ -336,6 +336,11 @@
     "avatar": "assets/channels/UCTQXqrNHb8fO_zGRswIe01A.jpg",
     "videos": [
       {
+        "id": "dsLNdSV4NvI",
+        "title": "Lost World   قصة الترم الاول كاملا 5 فصول  تانية بكالوريا",
+        "published": "2026-12-18"
+      },
+      {
         "id": "2SeycVoTEKw",
         "title": "قصة Wanda الصف الرابع  الابتدائي 2027",
         "published": "2026-12-05"
@@ -359,11 +364,6 @@
         "id": "7wIAFlz8-OI",
         "title": "شرح + حل قصيدة الصف السادس connect plus 6",
         "published": "2026-11-17"
-      },
-      {
-        "id": "oqOYFuEXHW8",
-        "title": "شرح + حل قصيدة الصف الخامس الابتدائي5 connect plus",
-        "published": "2026-11-16"
       }
     ],
     "subject": "english",

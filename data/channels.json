@@ -172,6 +172,11 @@
     "avatar": "assets/channels/UCIV7mIjV0ECY9r7BfqgxBMg.jpg",
     "videos": [
       {
+        "id": "3m9BEbQNJLQ",
+        "title": "كشكول الغلطات.. السر اللي هيخليك متكررش نفس الغلطة في امتحان الإنجليزي! 🔥",
+        "published": "2026-12-19"
+      },
+      {
         "id": "EwRBd8vNvLY",
         "title": "قصة Pygmalion بجماليون اولى ثانوي 2027 | هتفهم المسرحية كلها في فيديو واحد 🔥",
         "published": "2026-12-19"
@@ -195,11 +200,6 @@
         "id": "kpcyuiUywig",
         "title": "الإنجليزي بقى كارثة.. والطالب مش قادر يكتب عربي! 😳",
         "published": "2026-12-17"
-      },
-      {
-        "id": "2deKKWwMYq0",
-        "title": "العبرة مش مين يخلص المنهج الأول.. العبرة مين يخلصه صح! 🔥",
-        "published": "2026-12-16"
       }
     ],
     "subject": "english",
@@ -336,6 +336,11 @@
     "avatar": "assets/channels/UCTQXqrNHb8fO_zGRswIe01A.jpg",
     "videos": [
       {
+        "id": "tztwxwM2-Eo",
+        "title": "مراجعة الجرامر النهائية للصف الرابع الابتدائي | الترم الأول 2027 | ليلة الامتحان | من التقييمات",
+        "published": "2026-12-19"
+      },
+      {
         "id": "dsLNdSV4NvI",
         "title": "Lost World   قصة الترم الاول كاملا 5 فصول  تانية بكالوريا",
         "published": "2026-12-18"
@@ -359,11 +364,6 @@
         "id": "kxkxnT4tY7o",
         "title": "شرح قصة gingerbread man  الثاني التجريبي",
         "published": "2026-11-20"
-      },
-      {
-        "id": "7wIAFlz8-OI",
-        "title": "شرح + حل قصيدة الصف السادس connect plus 6",
-        "published": "2026-11-17"
       }
     ],
     "subject": "english",

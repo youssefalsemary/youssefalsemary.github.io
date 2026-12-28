@@ -623,6 +623,16 @@
     "avatar": "assets/channels/UCP4vtEvANSvCszyJFBEiqOA.jpg",
     "videos": [
       {
+        "id": "msJbTtX4cI4",
+        "title": "سلسلة تعلم اللغة الإنجليزية",
+        "published": "2026-12-28"
+      },
+      {
+        "id": "CyO9lJmozBk",
+        "title": "تعلم الإنجليزية #english #learnenglish",
+        "published": "2026-12-28"
+      },
+      {
         "id": "UR-ArXMPy08",
         "title": "تعلم الانجليزية",
         "published": "2026-12-28"
@@ -641,16 +651,6 @@
         "id": "dfS563xQf4s",
         "title": "مراجعة ليلة الامتحان رابعة ابتدائي لغة انجليزية الترم الاول 2027",
         "published": "2026-12-25"
-      },
-      {
-        "id": "VEI7Zf0xy80",
-        "title": "المراجعة النهائية لغة انجليزية الصف الثالث الابتدائي الترم الاول",
-        "published": "2026-12-25"
-      },
-      {
-        "id": "T81_JdeC2i4",
-        "title": "أحدث تجميعات اختبار ستيب STEP 2026 - 2027 | أهم أسئلة القواعد والقراءة مع الحل والشرح",
-        "published": "2026-12-19"
       }
     ],
     "subject": "english",

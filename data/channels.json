@@ -213,6 +213,11 @@
     "avatar": "assets/channels/UCojmMPa-OINftrT79OoM9mg.jpg",
     "videos": [
       {
+        "id": "_5M0N7h0_ho",
+        "title": "فيلم الرحله | THE JOURNEY — A SHORT DOCUMENTARY FILM",
+        "published": "2027-01-01"
+      },
+      {
         "id": "N5EyaOnV5S8",
         "title": "التماذج الاسترشادية هتنزل لطلاب ثانوية وبكالوريا 🔥",
         "published": "2026-12-31"
@@ -236,11 +241,6 @@
         "id": "ushGBT9djhY",
         "title": "مراجعة نص المنهج إنجليزي تالتة ثانوي2027🔥| تفاصيل  معسكر الإفراج عن المراكمين - اللي فات هيتعاد|جينو",
         "published": "2026-12-16"
-      },
-      {
-        "id": "d5g8mqWOaM8",
-        "title": "بنصوار كومون صافا رسالة لكل شخص مراكم انجليزي تالتة ثانوي الترم الاول",
-        "published": "2026-12-15"
       }
     ],
     "subject": "english",

@@ -377,6 +377,11 @@
     "avatar": "assets/channels/UCSc_L3gPh17XKGg8cFFRFLg.jpg",
     "videos": [
       {
+        "id": "v36v98ed49Q",
+        "title": "مراجعة أبستريم أولى ثانوي ترم أول 2027 | Upstream A-Level بالكامل في فيديو واحد",
+        "published": "2027-01-01"
+      },
+      {
         "id": "DkrQeHMfv04",
         "title": "أولى ثانوي أزهر.. تعمل إيه عشان تقفّل امتحان الإنجليزي؟! 👀🔥 #أزهر | #انجليزي",
         "published": "2026-12-31"
@@ -400,11 +405,6 @@
         "id": "qwunbAOpS-0",
         "title": "#🤨",
         "published": "2026-12-30"
-      },
-      {
-        "id": "gshLsv7-TuU",
-        "title": "مراجعة إنجليزي أولى ثانوي ترم أول 2027 | معسكر تقفيل المنهج بالكامل 🔥 المحاضرة الأولى",
-        "published": "2026-12-28"
       }
     ],
     "subject": "english",

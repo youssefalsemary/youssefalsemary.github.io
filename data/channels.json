@@ -623,6 +623,11 @@
     "avatar": "assets/channels/UCP4vtEvANSvCszyJFBEiqOA.jpg",
     "videos": [
       {
+        "id": "W8INFo2r7HQ",
+        "title": "جدول العلماء ونظريات التعلم (1) | الرخصة المهنية التربوي العام #Shorts",
+        "published": "2027-01-02"
+      },
+      {
         "id": "PohW3szUEWw",
         "title": "السؤال 1 من 20 — فيجوتسكي ومنطقة النمو القريب | الرخصة المهنية التربوي العام #Shorts",
         "published": "2027-01-01"
@@ -646,11 +651,6 @@
         "id": "ZYl60RTRvwY",
         "title": "الترجمة ثاني ثانوي بكالوريا جزء رقم 1 #بكالوريا_2027",
         "published": "2026-12-30"
-      },
-      {
-        "id": "msJbTtX4cI4",
-        "title": "سلسلة تعلم اللغة الإنجليزية",
-        "published": "2026-12-28"
       }
     ],
     "subject": "english",
